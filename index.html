@@ -1572,6 +1572,7 @@ body.in .rtab.show{transform:translate(0,-50%);opacity:1;pointer-events:auto}
  <h2>Our dream date</h2>
  <p>A little world made only for you. Put your phone somewhere comfy, and take my hand.</p>
  <button class="btn" id="datebtn">Take my hand 🤍</button>
+ <button class="btn" id="albumbtn" style="margin-top:10px">Our album 📸</button>
 </section>
 
 <section id="ousec" aria-labelledby="ouh">
@@ -1737,7 +1738,7 @@ $('coupons').addEventListener('click',e=>{const b=e.target.closest('button');if(
 </div>
 <div id="date" aria-label="Our dream date">
  <canvas id="dcv"></canvas><div id="dvig"></div>
- <div id="dtop"><button id="dpause" aria-label="Pause">⏸</button><button id="dmute" aria-label="Sound on or off">🔊</button><button id="dmenuB">Chapters</button><button id="dexit" aria-label="Close">✕</button></div>
+ <div id="dtop"><button id="dpause" aria-label="Pause">⏸</button><button id="dmute" aria-label="Sound on or off">🔊</button><button id="dphoto" aria-label="Take a photo of us">📸</button><button id="dmenuB">Chapters</button><button id="dexit" aria-label="Close">✕</button></div>
  <div id="dmenu"></div><div id="dsay" aria-live="polite"></div><div id="dch"></div><button class="btn" id="dact"></button>
  <div id="dletter"><div class="lt"></div><button class="btn" id="dlclose">Close the letter</button></div>
  <div id="dfade"></div><div id="dload">Preparing our little world…</div>
@@ -1970,7 +1971,7 @@ intro.onclick=begin;$('aexit').onclick=leave;$('aback').onclick=leave;$('astay')
 const CFG={
  hisSkin:0xe3b595, herSkin:0xf2cbb0, coat:0x1d2c5e,           // his hand & her hand colours, his coat colour
  bouquets:[["Blush peonies",'p'],["White lilies",'l'],["Peonies & lilies ♡",'m']],   // her favourites
- order:['paris','shop','rome','greece','jaipur','nepal','japan','home','finale'],
+ order:['paris','shop','rome','greece','jaipur','nepal','swiss','japan','aurora','home','finale'],
  T:{
   nepal1:["Okay, open your eyes, baby.","Namaste. Welcome to the Himalayas.","Cold, clean air. Soil under our boots. And mountains so tall they touch the sky.","No rush today. No phones, no worries. Just a long trail and your hand in mine.","Bistarai, bistarai, my love. That means slowly, slowly. It's how everyone treks here, one step at a time."],
   nepal2:["Look up, baby. All those little flags.","Blue, white, red, green, yellow. Prayer flags.","They say the wind carries the prayers on them out across the mountains.","I'd hang a thousand of them, with your name on every single one."],
@@ -2016,6 +2017,25 @@ const CFG={
   jaipurBoat1:["That's Jal Mahal, baby. The palace in the middle of the lake.","And look. A little boat, just for us."],
   jaipurBoat2:["Hold my hand. The water is calm, I promise.","Hear how quiet it is? Just the water, and you.","I don't need a palace. This little boat is the most beautiful place I've ever been."],
   jaipurLove:["Look at them float, maya. Little lights, carrying little wishes.","Want to know mine? A whole lifetime of evenings like this one, with you.","Ma timilai maya garchhu, maya. That's how we say it back home.","Maybe one day I'll say it right here, on this water, with your hand in mine.","Come here."],
+  swiss1:["Close your eyes again, maya. Breathe in. Cold air, pine, and woodsmoke.","Open them.","Welcome to Switzerland.","Snow on every roof, cowbells somewhere in the distance, and a mountain so tall it looks painted on the sky.","Hold my hand. The path is a little slippery."],
+  swiss2:["Listen to the snow crunch under our boots.","Little wooden chalets with warm yellow windows. Somebody in there is making chocolate, I promise."],
+  swissFood:["A pot of melted cheese and bread on long forks. Don't drop yours. Whoever drops the bread has to sing.","Two mugs of hot chocolate, so thick you could stand a spoon in them. I'm giving you the marshmallows.","A bar of Swiss chocolate to share. I'll break the bigger half for you. Okay, the slightly bigger half."],
+  swissTable:["Look outside, maya. The snow is falling so slowly.","Cold cheeks, warm hands, and you across the table. I don't think I've ever been this happy.","Every winter I wished for someone to share the first snow with. Now I have you."],
+  swiss3:["Come on, maya. There's a little red train waiting for us.","They say the best way to see the Alps is slowly, from a train window, with someone's shoulder to lean on.","So lean."],
+  swissTrain1:["All aboard. Take the window seat. I'll sit right beside you."],
+  swissTrain2:["Look at that, maya. Frozen lakes, tiny bridges, forests with snow on every branch.","The train is so slow. Honestly, I hope it never arrives.","Mountains going by like pages in a book, and you're the best part of the story."],
+  swissView:["We're here. Look up.","That's the Matterhorn, maya. See how the last light turns the snow pink?","They call it alpenglow. The mountain blushes at sunset, just like you do."],
+  swissHorn:["Want to hear something special? Shepherds used to play this across the valleys, to say goodnight."],
+  swissEnd:["Hear that echo? The mountains are repeating it back to us.","Goodnight, they're saying. Goodnight, and stay close.","Ich hab dich so gern, maya. That's how they say 'I adore you' in Swiss German.","Come here. Let me keep you warm."],
+  aurora1:["Close your eyes again, maya. Breathe in. Snow, woodsmoke, and a silence so big you can hear it.","Open them.","Welcome to the far north.","No city lights for a hundred miles. Just snow, pine trees, and the whole sky above us.","Stay close. It's colder than it looks."],
+  aurora2:["Hear that? Snow squeaking under our boots. It only does that when it's really, really cold.","See that little cabin? There's a fire going, and I saved us the best seat."],
+  auroraFood:["Two mugs of hot chocolate, steam rising straight into the cold air. I'm warming your hands around yours first.","A pot of spiced berry tea. It tastes like cinnamon and winter. I'll pour yours.","Warm cinnamon buns, straight from the oven. You get the one with the most sugar. You're welcome."],
+  auroraTable:["Listen to the fire crackle, maya. Everything else is so quiet.","I used to look at the sky at night and feel small. Tonight I just feel lucky.","The old stories say the lights are the sky dancing. I'd like to see it with you."],
+  aurora3:["Come on, maya. Let's walk out onto the lake. The ice is solid, I promise.","Keep looking up. Something is starting.","There. A faint green line, right above the trees. Do you see it?"],
+  auroraLie:["Here. Lie back with me. Look straight up.","Green ribbons, slowly moving, like someone is painting the sky just for us.","They say it takes patience to see the lights. I think it takes someone beside you."],
+  auroraStar:["Maya, quick. A shooting star.","Make a wish. Don't say it out loud."],
+  auroraWish:["Shh. I already made mine.","It was a very short wish. Just your name."],
+  auroraEnd:["The lights are dancing, maya, and I can't stop looking at you instead.","Minä rakastan sinua, maya. That's how they say it in Finnish.","Hold on to this one. The cold, the quiet, the lights. All of it. And us.","Come here."],
   paris1:["Look at this place, baby."],
   cafe:["Imagine us actually being here one day. No worrying about anything, just walking around and discovering things together.","Honestly, I think I'd spend half the time looking at the scenery and the other half looking at you."],
   eyes:["Okay, close your eyes for a second, baby."],
@@ -2025,9 +2045,9 @@ const CFG={
   sakuraB:["Come on, love. I have more things to show you."],
   promise:["Hey, baby?","I know cherry blossoms don't stay forever.","And maybe that's part of what makes them so beautiful.","They remind me that even the smallest moments can become some of the most precious memories.","I don't know every place life will take us.","But I hope that, one day, we get to stand beneath real cherry blossoms together.","I hope I get to see your face when you look up at them.","I hope I get to hold your hand and hear you laugh.","And I hope that when we look back at this little world, we remember that it was one of the places where we dreamed about our future."],
   letter:"My love,\n\nI don't know exactly what our future will look like.\n\nI don't know every place we'll visit, every challenge we'll face, or every dream we'll achieve.\n\nBut I know I want to keep discovering those things with you.\n\nI want to celebrate your happiest moments, listen when things feel heavy, and keep finding little ways to make you smile.\n\nI don't want to promise you a perfect life.\n\nI want to promise that our relationship is something I will keep caring for, nurturing, and choosing.\n\nAnd if one day we find ourselves in a little home somewhere, with flowers on the table and absolutely nothing important to do, I hope we look at each other and realize that we built something beautiful.\n\nUntil then, let's keep dreaming.\n\nOne place, one memory, one day at a time.\n\nI love you.",
-  final:["Hey, pretty girl.","Thank you for coming on this little adventure with me.","I know it's only a little world inside a website.","But if it made you smile, if it made you feel a little less alone, or if it reminded you how much you mean to me, then I'm happy I made it.","One day, I hope we get to visit places like these for real.","I hope we get to walk beneath the cherry blossoms in Japan.","I hope we get to trek through the Himalayas, with soil on our boots and prayer flags above us.","I hope we get to see the mountains in Switzerland.","I hope we get to toss a coin into a fountain in Rome, and come back every year.","I hope we get to watch the sun melt into the sea in Greece, just like this.","And I hope we get to make memories in places we haven't even dreamed of yet.","But wherever we end up, I hope we remember that the most important part was never the place.","It was us.","Thank you for being you, baby.","Take my hand whenever you're ready.","There's always room for you in our little world.","All my love, always. ♡"]
+  final:["Hey, pretty girl.","Thank you for coming on this little adventure with me.","I know it's only a little world inside a website.","But if it made you smile, if it made you feel a little less alone, or if it reminded you how much you mean to me, then I'm happy I made it.","One day, I hope we get to visit places like these for real.","I hope we get to walk beneath the cherry blossoms in Japan.","I hope we get to trek through the Himalayas, with soil on our boots and prayer flags above us.","I hope we get to see the mountains in Switzerland.","I hope we get to lie back in the snow and watch the northern lights dance.","I hope we get to toss a coin into a fountain in Rome, and come back every year.","I hope we get to watch the sun melt into the sea in Greece, just like this.","And I hope we get to make memories in places we haven't even dreamed of yet.","But wherever we end up, I hope we remember that the most important part was never the place.","It was us.","Thank you for being you, baby.","Take my hand whenever you're ready.","There's always room for you in our little world.","All my love, always. ♡"]
  }};
-const NAMES={paris:'Paris',shop:'The flower shop',rome:'Rome at golden hour',greece:'Greece at sunset',jaipur:'Jaipur, the Pink City',nepal:'Trek in the Himalayas',japan:'Kyoto in bloom',home:'Our little future',finale:'Our last little moment'};
+const NAMES={paris:'Paris',shop:'The flower shop',rome:'Rome at golden hour',greece:'Greece at sunset',jaipur:'Jaipur, the Pink City',swiss:'Switzerland in the snow',aurora:'The northern lights',nepal:'Trek in the Himalayas',japan:'Kyoto in bloom',home:'Our little future',finale:'Our last little moment'};
 /* ============================================================== */
 const D=$('date'),cv=$('dcv'),sayE=$('dsay'),actB=$('dact'),chE=$('dch'),fadeE=$('dfade'),menuE=$('dmenu'),loadE=$('dload'),letE=$('dletter'),fbE=$('dfb');
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2187,8 +2207,20 @@ const SFX=(()=>{
  X.chant=o=>{if(!dac)return;o=o||{};const f=o.f||82,v=o.v||.03,S=()=>[{v:'o',d:.6},{v:'m',d:.25,gap:.1},{c:'m',v:'a',d:.5},{c:'n',v:'i',d:.5},{c:'m',v:'a',d:.5},{c:'m',v:'e',d:.5},{n:'h',v:'u',d:.6},{v:'m',d:.45}];
   vox(S(),{f,v,pan:o.pan||-.6,lp:1300,vib:4.2,gf:2.2});vox(S(),{f:f*1.5,v:v*.6,pan:(o.pan||-.6)*.6,lp:1300,vib:4.6,gf:2.2,t:.05})};
  return X})();
-function amb(k){if(!dac)return;aStop();const P={rome:[[53,57,60,65],[50,57,60,64]],greece:[[55,59,62,66],[52,59,64,67]],jaipur:[[50,57,62,66],[52,57,61,64]],paris:[[53,57,60,64],[50,53,57,60]],japan:[[50,57,62],[52,59,64]],home:[[48,55,60,64],[45,52,57,60]],finale:[[48,55,59,64],[50,57,62,66]],nepal:[[45,52,57,62],[43,50,57,62]]}[k],pent=k==='japan'?[62,64,67,69,71,74]:k==='nepal'?[69,71,74,76,78,81]:[72,74,76,79,81,84];
-if(k==='paris'){nz('lowpass',420,.5,.05,.2)}if(k==='rome'){nz('bandpass',1100,.5,.016,.18)}if(k==='greece'){nz('lowpass',520,.6,.05,.1);nz('highpass',2500,.5,.008,.25)}if(k==='jaipur'){nz('bandpass',750,.5,.022,.14);nz('highpass',2400,.5,.008,.25)}if(k==='japan'){nz('bandpass',700,.6,.025,.12);nz('highpass',2000,.5,.012,.3)}if(k==='home'||k==='finale'){nz('bandpass',500,.5,.012,.1)}if(k==='nepal'){nz('bandpass',620,.5,.03,.1);nz('highpass',2200,.6,.01,.2)}
+/* ---- extra sounds: alphorn, train horn, shooting star, aurora hum, stamp thud ---- */
+(()=>{function oscN(f,ty,t0,d,v,lp,a,f1){if(!dac)return;const t=dac.currentTime+t0,o=dac.createOscillator(),g=dac.createGain(),fl=dac.createBiquadFilter();o.type=ty;o.frequency.setValueAtTime(f,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+d);fl.type='lowpass';fl.frequency.value=lp;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+Math.max(a,d*.65));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(dm);o.start(t);o.stop(t+d+.05)}
+ const N=[[146.8,0,2.6],[196,2.4,2.2],[164.8,4.4,2.2],[146.8,6.4,3.2]];
+ SFX.alphorn=()=>{N.forEach(n=>{oscN(n[0],'sawtooth',n[1],n[2],.06,420,.5);oscN(n[0]*2,'sine',n[1],n[2],.02,900,.5);oscN(n[0],'sawtooth',n[1]+3.4,n[2],.02,300,.7)})};
+ SFX.trainHorn=()=>{oscN(392,'sawtooth',0,1.3,.05,900,.08);oscN(494,'sawtooth',.05,1.3,.04,900,.08)};
+ SFX.shoot=()=>{oscN(3200,'sine',0,1.4,.03,6000,.1,900);oscN(4800,'sine',0,1.2,.015,7000,.1,1400)};
+ SFX.auroraHum=d=>{oscN(110,'sine',0,d,.025,300,d*.4);oscN(164.8,'sine',0,d,.015,300,d*.4);[1318,1568,1976,2349].forEach((f,i)=>oscN(f,'sine',i*2+1,2.2,.008,4000,.8))};
+ SFX.thud=()=>{oscN(120,'sine',0,.28,.14,400,.005,45);SFX.knock()}})();
+function amb(k){if(!dac)return;aStop();const P={rome:[[53,57,60,65],[50,57,60,64]],greece:[[55,59,62,66],[52,59,64,67]],jaipur:[[50,57,62,66],[52,57,61,64]],swiss:[[53,57,60,64],[50,55,59,62]],aurora:[[45,52,57,60],[43,50,55,59]],paris:[[53,57,60,64],[50,53,57,60]],japan:[[50,57,62],[52,59,64]],home:[[48,55,60,64],[45,52,57,60]],finale:[[48,55,59,64],[50,57,62,66]],nepal:[[45,52,57,62],[43,50,57,62]]}[k],pent=k==='japan'?[62,64,67,69,71,74]:k==='nepal'?[69,71,74,76,78,81]:[72,74,76,79,81,84];
+if(k==='paris'){nz('lowpass',420,.5,.05,.2)}if(k==='rome'){nz('bandpass',1100,.5,.016,.18)}if(k==='greece'){nz('lowpass',520,.6,.05,.1);nz('highpass',2500,.5,.008,.25)}if(k==='swiss'){nz('lowpass',420,.5,.04,.12);nz('highpass',3000,.5,.006,.2)}if(k==='aurora'){nz('lowpass',300,.5,.03,.08)}
+if(k==='swiss'||k==='aurora')aI.push(setInterval(()=>{if(walking&&dac)SFX.step('nepal')},560));
+if(k==='swiss')aI.push(setInterval(()=>{if(!dac||paused||Math.random()>.55)return;Math.random()<.5?SFX.cowbell(.025):SFX.wind(4,.03,450)},3600));
+if(k==='aurora')aI.push(setInterval(()=>{if(!dac||paused||Math.random()>.5)return;Math.random()<.5?SFX.wind(5,.03,380):SFX.crackle(2)},4200));
+if(k==='jaipur'){nz('bandpass',750,.5,.022,.14);nz('highpass',2400,.5,.008,.25)}if(k==='japan'){nz('bandpass',700,.6,.025,.12);nz('highpass',2000,.5,.012,.3)}if(k==='home'||k==='finale'){nz('bandpass',500,.5,.012,.1)}if(k==='nepal'){nz('bandpass',620,.5,.03,.1);nz('highpass',2200,.6,.01,.2)}
 if(k==='jaipur'||k==='nepal')aI.push(setInterval(()=>{if(walking&&dac)SFX.step(k)},k==='nepal'?560:500));let pi=0;const pad=()=>{P[pi++%P.length].forEach(m=>tn(m,9,.03,'sine',3))};pad();aI.push(setInterval(pad,8000));
 aI.push(setInterval(()=>tn(pent[Math.random()*6|0],k==='japan'?2.4:3,.06,k==='japan'?'triangle':'sine'),k==='japan'?1700:2400));if(k==='nepal')aI.push(setInterval(()=>{tn(45,6,.05,'sine',.08);tn(57,5,.03,'sine',.08)},11000));
 if(k==='jaipur')aI.push(setInterval(()=>{if(!dac||paused||Math.random()>.7)return;const z=rig.position.z;if(z>-100)SFX.bazaarLife(z>-70);else SFX.lakeLife()},3300));
@@ -2207,6 +2239,9 @@ const ENV={
  gday:{top:0x2f7fe0,mid:0x8ec5f2,hor:0xdff0fa,sd:[.5,.5,-.6],sc:0xfff4d8,sI:1.1,hs:0xeaf4ff,hg:0xbfc8cc,hI:.95,fog:0xd8ecfa,fd:.003,st:0},
  gdusk:{top:0x30307e,mid:0xe27a96,hor:0xffa85c,sd:[.85,.07,-.5],sc:0xff8040,sI:.7,hs:0xb8a4d8,hg:0x6a5060,hI:.55,fog:0xe0a090,fd:.0045,st:.55},
 
+ sday:{top:0x6aa6e8,mid:0xbcdcf5,hor:0xeaf4fb,sd:[.5,.35,-.8],sc:0xfff4e0,sI:1,hs:0xdfeeff,hg:0xb8c8d8,hI:1,fog:0xdce9f4,fd:.0035,st:0},
+ sdusk:{top:0x3a3f8a,mid:0xe58aa0,hor:0xffc08a,sd:[.3,.1,-.95],sc:0xffa060,sI:.75,hs:0xc8b8e8,hg:0x7a6a8a,hI:.65,fog:0xe8b4b8,fd:.004,st:.2},
+ aurora:{top:0x02030f,mid:0x0a1840,hor:0x1d3a5a,sd:[-.3,.45,-.84],sc:0xb8c8ff,sI:.35,hs:0x5a7ac0,hg:0x1a2236,hI:.6,fog:0x0c1632,fd:.004,st:1},
  jpgold:{top:0x7a8fd0,mid:0xf3b49a,hor:0xffd8a0,sd:[.7,.2,-.6],sc:0xffc480,sI:1.15,hs:0xffe7d0,hg:0x9a6a5a,hI:.8,fog:0xf3c9ae,fd:.0035,st:0},
  jpdusk:{top:0x2a2a70,mid:0xd9708f,hor:0xffa060,sd:[.85,.06,-.5],sc:0xff8a50,sI:.65,hs:0xb8a0d0,hg:0x5a4054,hI:.55,fog:0xd89094,fd:.0045,st:.5},
  paris:{top:0x5b86c8,mid:0xe9b88a,hor:0xf7cf9a,sd:[-.5,.22,-.84],sc:0xffc070,sI:1.15,hs:0xfff0dd,hg:0x8a7a60,hI:.75,fog:0xf0c898,fd:.007,st:0},
@@ -2405,6 +2440,64 @@ function bJaipur(w){
  cyl(.03,.03,1.1,GD,1.55,.7,0,bt,6);glow(bt,0xffb060,1.55,1.3,0,.9,.9);bt.position.set(16.5,-1.15,-108);w.add(bt);w.userData.boat=bt;
  /* diyas and sky lanterns, hidden until she lets them go */
  const fl=w.userData.fl=[];for(let i=0;i<30;i++){const up=i>=18,s=glow(w,0xffb060,rnd(18,40),up?rnd(2,8):-.95,rnd(-132,-96),up?rnd(.8,1.3):rnd(.5,.8),.001);s.userData.up=up;s.userData.y0=s.position.y;fl.push(s)}}
+/* ===================== SWITZERLAND + NORTHERN LIGHTS: shared snow country ===================== */
+const mkCocoa=()=>{const g=new T.Group();cyl(.17,.15,.015,0xb9b9bf,0,0,0,g,16);[-1,1].forEach(s=>{cyl(.045,.04,.09,0xf2efe6,s*.08,.055,0,g,12);cyl(.04,.04,.008,0x4a2a1a,s*.08,.098,0,g,12);sph(.014,0xffffff,s*.08+.015,.11,.01,1,.8,1,g);const st=glow(g,0xffffff,s*.08,.15,0,.2,.3);steam.push({s:st,y:.15,p:Math.random()})});return g};
+const mkFondue=()=>{const g=new T.Group();cyl(.17,.15,.015,0xb9b9bf,0,0,0,g,16);cyl(.1,.1,.012,0x6b3a22,0,.02,0,g,14);cyl(.09,.075,.09,0xc0392b,0,.075,0,g,14);cyl(.08,.08,.01,0xf3c653,0,.12,0,g,14);for(let i=0;i<4;i++)box(.032,.032,.032,0xe8c98e,.15+i*.04,.03,.02*i,g);[-1,1].forEach(s=>{const f=box(.008,.008,.17,0xcccccc,s*.03,.17,.02,g);f.rotation.x=.5});const st=glow(g,0xffffff,0,.18,0,.22,.3);steam.push({s:st,y:.18,p:Math.random()});return g};
+const mkChoc=()=>{const g=new T.Group();cyl(.17,.15,.015,0xb9b9bf,0,0,0,g,16);box(.21,.004,.11,0xc0392b,0,.011,0,g);for(let i=0;i<4;i++)for(let j=0;j<2;j++)box(.045,.014,.04,0x4a2a1a,-.075+i*.05,.02,-.025+j*.05,g);box(.06,.014,.04,0x4a2a1a,.16,.02,.06,g);return g};
+const mkBun=()=>{const g=new T.Group();cyl(.17,.15,.015,0xb9b9bf,0,0,0,g,16);[[-.06,.02],[.06,.03],[0,-.06]].forEach(p=>{cyl(.045,.045,.03,0xc98a4a,p[0],.03,p[1],g,12);cyl(.04,.04,.005,0xfff3e0,p[0],.048,p[1],g,12)});const st=glow(g,0xffffff,0,.12,0,.2,.3);steam.push({s:st,y:.12,p:Math.random()});return g};
+function snowBase(w,o){
+ const gr=new T.Mesh(new T.PlaneGeometry(70,380),new T.MeshLambertMaterial({color:0xf4f8ff}));gr.rotation.x=-PI2;gr.position.set(0,0,-140);w.add(gr);
+ for(let i=0;i<(REDUCE?36:64);i++){const x=(i%2?1:-1)*rnd(11,28),z=rnd(30,-300),h=rnd(4,8);if(o.skip&&z<o.skip[0]&&z>o.skip[1]&&Math.abs(x)<o.skip[2])continue;
+  cyl(.15,.2,1.2,0x4a3320,x,.6,z,w,6);for(let j=0;j<2;j++){const r=h*.3*(1-j*.3),c=new T.Mesh(new T.ConeGeometry(r,h*.45,7),M(0x1f4a3a));c.position.set(x,1.3+j*h*.28+h*.2,z);w.add(c);const sn=new T.Mesh(new T.ConeGeometry(r*.78,h*.2,7),M(0xf4f8ff));sn.position.set(x,1.45+j*h*.28+h*.32,z);w.add(sn)}}
+ const mt=(x,z,r,h,c,sides)=>{const m=new T.Mesh(new T.ConeGeometry(r,h,sides||5),M(c));m.position.set(x,h/2-4,z);m.rotation.y=.6;w.add(m);const cp=new T.Mesh(new T.ConeGeometry(r*.5,h*.46,sides||5),M(0xffffff));cp.position.set(x,h*.77-4,z);cp.rotation.y=.6;w.add(cp)};
+ mt(8,-330,34,115,0x6f7488,4);mt(-70,-300,40,70,0x7f8498);mt(90,-290,36,60,0x7f8498);mt(-130,-340,50,85,0x757a8e);
+ const N=REDUCE?220:520,pos=new Float32Array(N*3),sv=[];for(let i=0;i<N;i++)sv.push({x:rnd(-16,16),y:rnd(0,12),z:rnd(-24,8),v:rnd(.5,1.2),p:rnd(0,6)});
+ const sn=new T.Points(new T.BufferGeometry(),new T.PointsMaterial({map:glowT,size:.16,transparent:true,depthWrite:false,opacity:.9}));sn.geometry.setAttribute('position',new T.BufferAttribute(pos,3));sn.frustumCulled=false;w.add(sn);
+ return(t,dt,rp)=>{for(let i=0;i<N;i++){const p=sv[i];p.y-=p.v*dt;p.x+=Math.sin(t*.7+p.p)*dt*.5;if(p.y<0){p.y=12;p.x=rnd(-16,16);p.z=rnd(-24,8)}pos[i*3]=rp.x+p.x;pos[i*3+1]=rp.y-1.6+p.y;pos[i*3+2]=rp.z+p.z-6}sn.geometry.attributes.position.needsUpdate=true}}
+function deck(w,roofC){const cf=new T.Group();box(6.4,.1,12,0x8a6a4a,6.5,.05,-24,cf);[[4,-27.2],[4,-20.8],[9.2,-27.2],[9.2,-20.8]].forEach(a=>box(.15,3,.15,0x5a3a26,a[0],1.5,a[1],cf));box(5.6,.15,6.8,roofC,6.6,3.05,-24,cf);box(5.8,.12,7,0xffffff,6.6,3.2,-24,cf);
+ const tbl=new T.Group();cyl(.5,.5,.05,0x8a5a36,0,.78,0,tbl,16);cyl(.05,.05,.78,0x5a3a26,0,.39,0,tbl,6);cyl(.03,.03,.16,0xfff3dc,0,.88,0,tbl,8);glow(tbl,0xffb060,0,1,0,.6,.9);tbl.position.set(6.6,0,-24);cf.add(tbl);[5.75,7.45].forEach(xx=>box(.45,.05,.45,0xc0392b,xx,.46,-24,cf));w.add(cf);w.userData.table=tbl}
+function bSwiss(w){
+ const tk=snowBase(w,{skip:[20,-200,10]}),winM=new T.MeshBasicMaterial({color:0xd8c4a8});lamps.push({m:winM,s:null});w.userData.tick=tk;
+ for(let z=14,i=0;z>-52;z-=rnd(8,10),i++){if(z<-16&&z>-32)continue;const wd=rnd(5,6.5),d=rnd(5,6),h=rnd(3.2,4),x=-5-d/2;
+  box(d,h,wd,0x7a5238,x,h/2,z,w);[-1,1].forEach(s=>{const r=box(d/2+.8,.25,wd+.8,0xf4f8ff,x+s*d*.25,h+.8,z,w);r.rotation.z=-s*.5});
+  box(.08,.8,.8,winM,-4.96,h*.55,z+rnd(-1,1),w);box(.5,1.2,.5,0x5a3a26,x+1,h+1.7,z+1,w)}
+ deck(w,0x6b4a32);
+ /* little station, rails and the red train */
+ box(4,.3,16,0xcfd6e0,4.6,.15,-70,w);box(4,3,6,0xb03a2e,0,1.5,-64,w);box(4.6,.2,6.6,0xf4f8ff,0,3.1,-64,w);box(.1,1.4,1.4,0xd52b1e,2.1,2,-64,w);box(.12,.9,.25,0xffffff,2.13,2,-64,w);box(.12,.25,.9,0xffffff,2.13,2,-64,w);
+ [6.2,7.8].forEach(r=>box(.1,.12,150,0x6a6f78,r,.06,-135,w));for(let z=-58;z>-200;z-=3)box(2.6,.08,.3,0x4a3320,7,.04,z,w);
+ const tr=new T.Group();box(2.6,2.6,9,0xc0392b,0,1.5,0,tr);box(2.62,.3,9.02,0xffffff,0,1.1,0,tr);for(let k=0;k<5;k++)box(2.66,.9,1,0x9ec3e6,0,1.9,-3.4+k*1.7,tr);tr.position.set(7,0,-72);w.add(tr);w.userData.train=tr;
+ /* the cab we ride in (follows her during the ride) */
+ const cab=new T.Group();box(2.6,.08,3.6,0x5a3a26,0,-1.6,0,cab);box(2.6,.08,3.6,0xc0392b,0,1.1,0,cab);[-1,1].forEach(s=>{box(.08,2.7,3.6,0xc0392b,s*1.3,-.25,0,cab);box(.5,.4,1.2,0x8a2e24,s*.85,-1.2,.3,cab)});box(2.6,.7,.08,0xc0392b,0,.75,-1.8,cab);box(2.6,.5,.08,0xc0392b,0,-1.4,-1.8,cab);cab.visible=false;w.add(cab);w.userData.cab=cab;
+ const gl=glow(w,0xffc0a0,8,45,-300,140,0);w.userData.glow=gl}
+function bAurora(w){
+ const tk=snowBase(w,{skip:[40,-200,12]}),winM=new T.MeshBasicMaterial({color:0xd8c4a8}),u=w.userData;lamps.push({m:winM,s:null});
+ const ice=new T.Mesh(new T.PlaneGeometry(70,150),new T.MeshLambertMaterial({color:0x2a4f73}));ice.rotation.x=-PI2;ice.position.set(0,.03,-150);w.add(ice);
+ const rf=new T.Mesh(new T.PlaneGeometry(110,80),new T.MeshBasicMaterial({map:glowT,color:0x40ffa0,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}));rf.rotation.x=-PI2;rf.position.set(0,.06,-150);w.add(rf);
+ box(6,3.4,6,0x7a5238,-9,1.7,-22,w);[-1,1].forEach(s=>{const r=box(3.8,.25,6.8,0xf4f8ff,-9+s*1.7,4.1,-22,w);r.rotation.z=-s*.5});box(.08,1,1,winM,-5.96,1.9,-22,w);box(.6,1.4,.6,0x5a3a26,-9.8,5.2,-22,w);
+ [0,1,2].forEach(i=>{const st=glow(w,0xffffff,-9.8,6+i*.5,-22,.9,.25);steam.push({s:st,y:6+i*.5,p:i/3})});
+ deck(w,0x4a3a2e);
+ for(let i=0;i<8;i++){const a=i/8*6.283;box(.3,.25,.3,0x6a6f78,9.6+Math.cos(a)*.5,.12,-24+Math.sin(a)*.5,w)}
+ const fl=[glow(w,0xff9a40,9.6,.5,-24,.9,.95),glow(w,0xffd070,9.6,.35,-24,.5,.95),glow(w,0xff9a40,9.6,.8,-24,3.5,.5)];
+ const moon=new T.Mesh(SGm,new T.MeshBasicMaterial({color:0xf2f4ff}));moon.scale.setScalar(5);moon.position.set(-90,70,-300);w.add(moon);glow(w,0xaab8ff,-90,70,-300,40,.35);
+ const au=[];const mk=(x,y,z,wd,hh,bot,top,seg)=>{const g=new T.PlaneGeometry(wd,hh,seg,1),col=[];for(let r=0;r<2;r++)for(let i=0;i<=seg;i++){const c=r?bot:top,f=.65+.35*Math.sin(i*.5);col.push(c[0]*f,c[1]*f,c[2]*f)}g.setAttribute('color',new T.BufferAttribute(new Float32Array(col),3));
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0,blending:T.AdditiveBlending,side:T.DoubleSide,depthWrite:false,fog:false}));m.position.set(x,y,z);m.userData={base:g.attributes.position.array.slice(),seg:seg,ph:rnd(0,6)};w.add(m);au.push(m)};
+ mk(0,30,-170,120,26,[.2,1,.5],[.25,.1,.45],48);mk(-15,34,-200,130,30,[.3,.9,.7],[.1,.2,.5],48);mk(20,28,-150,90,20,[.8,.3,.9],[.15,.05,.3],40);
+ u.a=0;u.boost=0;let ft=0;
+ u.tick=(t,dt,rp)=>{tk(t,dt,rp);u.a+=(Math.min(1,.12+.55*ss(rp.z,-24,-100)+u.boost*.4)-u.a)*Math.min(1,dt*.8);
+  au.forEach((m,k)=>{const b=m.userData.base,p=m.geometry.attributes.position.array,sg=m.userData.seg,ph=m.userData.ph;for(let i=0;i<=sg;i++){const w1=Math.sin(i*.35+t*.45+ph)*5,w2=Math.sin(i*.22+t*.6+ph)*3.5;p[i*3]=b[i*3]+w1;p[i*3+2]=b[i*3+2]+w2;p[i*3+1]=b[i*3+1]+Math.sin(i*.3+t*.5+k)*2.5;const j=(sg+1+i)*3;p[j]=b[j]+w1*.7;p[j+2]=b[j+2]+w2;p[j+1]=b[j+1]+Math.sin(i*.4+t*.7+k)*1.2}m.geometry.attributes.position.needsUpdate=true;m.material.opacity=u.a*(.55+.25*Math.sin(t*.7+k*2))});
+  rf.material.opacity=u.a*.45;fl[0].scale.setScalar(.9+Math.sin(t*11)*.12);fl[1].scale.setScalar(.5+Math.sin(t*14+1)*.1)}}
+/* ---- Switzerland: train + alphorn ---- */
+async function boardTrain(){await fade(1,.8);const u=wg.userData;u.train.visible=false;place(7,1.7,-66,0);u.cab.visible=true;u.cab.position.copy(rig.position);if(dac){SFX.trainHorn();SFX.knock()}await fade(0,.8)}
+async function rideTrain(){const u=wg.userData;for(let i=0;i<20;i++)setTimeout(SFX.knock,i*650+400);SFX.wind(13,.05,220);
+ await tw(k=>{const z=mix(-66,-150,k);rig.position.set(7+Math.sin(k*40)*.01,1.7,z);u.cab.position.copy(rig.position);lp=Math.sin(k*9)*.01},13000);lp=0}
+async function alightTrain(){await fade(1,.8);const u=wg.userData;u.cab.visible=false;place(4.4,1.6,-150,0);await fade(0,.8)}
+async function alphornCall(){const g=wg.userData.glow;SFX.alphorn();await tw(k=>{g.material.opacity=.45*Math.sin(k*Math.PI)},9000)}
+/* ---- Northern lights: lie back + shooting star ---- */
+async function lieBack(){wg.userData.boost=1;SFX.auroraHum(9);await tw(k=>{lp=mix(0,.95,k)},2600)}
+async function shootingStar(){const s=glow(wg,0xffffff,-60,60,-170,3.2,1),tl=[0,1,2,3,4].map(()=>glow(wg,0xcfe0ff,-60,60,-170,1.6,0));SFX.shoot();
+ await tw(k=>{const x=mix(-60,45,k),y=mix(60,26,k)+Math.sin(k*Math.PI)*4,z=mix(-170,-130,k);s.position.set(x,y,z);tl.forEach((t,i)=>{const q=Math.max(0,k-(i+1)*.05);t.position.set(mix(-60,45,q),mix(60,26,q)+Math.sin(q*Math.PI)*4,mix(-170,-130,q));t.material.opacity=.7*(1-i/5)*(k<.9?1:(1-k)*10)});s.material.opacity=k<.85?1:(1-k)*6.6},1700);
+ wg.remove(s);tl.forEach(t=>wg.remove(t));if(dac){SFX.chimes()}
+ const sp=glow(wg,0xffffff,45,26,-130,4,1);await tw(k=>{sp.scale.set(4+k*14,4+k*14,1);sp.material.opacity=1-k},1500);wg.remove(sp)}
 /* ===================== NEPAL: a trek in the Himalayas ===================== */
 let swayB=false,NCN=null,NFLM=null,NFLG=null;
 const NZ0=-118,NSL=.11,NCL=70,NTOP=-208;
@@ -2657,10 +2750,10 @@ const mkLassi=()=>{const g=new T.Group(),gl=new T.MeshLambertMaterial({color:0xe
 const mkKulfi=()=>{const g=new T.Group();cyl(.2,.18,.015,0xf6f1e8,0,0,0,g,20);cyl(.21,.21,.004,0xd9a441,0,.01,0,g,20);const kf=new T.MeshLambertMaterial({color:0xcfe2a8});cyl(.055,.062,.13,kf,0,.08,0,g,14);sph(.062,0xcfe2a8,0,.15,0,1,.8,1,g);for(let i=0;i<9;i++){const a=i/9*6.283;sph(.009,0x6f9a3a,Math.cos(a)*.052,.1+(i%3)*.03,Math.sin(a)*.052,1,.7,1,g)}sph(.012,0xd9a441,0,.205,0,1,1,1,g);[-1,1].forEach(s=>{const sp=cyl(.006,.006,.2,0xc9ccd2,s*.1,.03,.1,g,6);sp.rotation.z=s*1.3;sph(.02,0xc9ccd2,s*.19,.012,.1,1,.4,1.3,g)});return g};
 const mkDal=()=>{const g=new T.Group();cyl(.2,.19,.015,0xc9ccd2,0,0,0,g,18);sph(.08,0xfffaf0,-.04,.045,0,1,.6,1,g);cyl(.05,.04,.04,0xc9ccd2,.1,.03,.07,g,10);cyl(.045,.045,.005,0xe0a82e,.1,.052,.07,g,10);cyl(.04,.035,.035,0xc9ccd2,.08,.028,-.08,g,10);cyl(.036,.036,.005,0x4f9a4a,.08,.047,-.08,g,10);cyl(.035,.03,.03,0xc9ccd2,-.1,.025,-.1,g,10);cyl(.03,.03,.005,0xd9742a,-.1,.042,-.1,g,10);return g};
 
-const BUILD={paris:bParis,japan:bJapan,home:bHome,finale:bFinal,rome:bRome,greece:bGreece,jaipur:bJaipur,nepal:bNepal};
+const BUILD={paris:bParis,japan:bJapan,home:bHome,finale:bFinal,rome:bRome,greece:bGreece,jaipur:bJaipur,swiss:bSwiss,aurora:bAurora,nepal:bNepal};
 /* ---------- engine ---------- */
 function setWorld(n){if(curW===n)return;curW=n;if(wg){sc.remove(wg)}wg=new T.Group();sc.add(wg);lamps=[];steam=[];water=[];BUILD[n](wg);const shadow=n==='paris'||n==='japan'||n==='rome'||n==='greece'||n==='jaipur';wg.traverse(o=>{if(o.isMesh){o.castShadow=shadow;o.receiveShadow=shadow}});
-const e={paris:'paris',japan:'jday',home:'home',finale:'night',rome:'rome',greece:'gday',jaipur:'jpgold',nepal:'nday'}[n];envA=e;envB=e;envK=0;applyEnv(e);petN=n==='paris'?70:n==='japan'?(REDUCE?120:360):n==='rome'?30:n==='greece'?(REDUCE?40:100):n==='nepal'?(REDUCE?20:60):n==='finale'?40:0;if(petP)petP.geometry.setDrawRange(0,petN);sun.castShadow=shadow}
+const e={paris:'paris',japan:'jday',home:'home',finale:'night',rome:'rome',greece:'gday',jaipur:'jpgold',swiss:'sday',aurora:'aurora',nepal:'nday'}[n];envA=e;envB=e;envK=0;applyEnv(e);petN=n==='paris'?70:n==='japan'?(REDUCE?120:360):n==='rome'?30:n==='greece'?(REDUCE?40:100):n==='nepal'?(REDUCE?20:60):n==='finale'?40:0;if(petP)petP.geometry.setDrawRange(0,petN);sun.castShadow=shadow}
 let petN=0;
 function place(x,y,z,yaw){rig.position.set(x,y,z);ly=yaw||0;lp=0}
 async function walk(z,spd){const g=gen;walking=true;spd=spd||1.25;const sgn=Math.sign(z-rig.position.z);let l=performance.now();while((z-rig.position.z)*sgn>.05){await fr();if(g!==gen)throw ABORT;const n=performance.now();if(!paused)rig.position.z+=sgn*spd*Math.min(.05,(n-l)/1000)*(REDUCE?.8:1);l=n}walking=false}
@@ -2776,9 +2869,117 @@ async nepal(){await fade(1);setWorld('nepal');place(0,1.6,12,0);HG.visible=true;
  await btn("Tie a prayer flag \ud83c\udf8f");await tieFlag();await say(CFG.T.nepalFlag,{ms:4200,fx:{0:()=>{SFX.flutter(5);SFX.wind(5,.05,800)},1:()=>SFX.bell(1568,.04,3)}});
  await say(CFG.T.nepalLove,{ms:4400,gap:900,fx:{0:()=>SFX.wind(7,.04,500)}});
  await embrace();await fade(1,2.4)},
- async finale(){await fade(1);setWorld('finale');place(0,1.6,2,0);HG.visible=true;unhold();await fade(0,2);await reach();await say(CFG.T.final,{ms:4600,gap:900,keep:true});await sleep(3500);sayE.classList.remove('on');const a=await ask("Where would you like to go?",["Revisit a chapter","Back to our website"]);if(a===0)openMenu();else leave()}};
-async function play(i){const g=++gen;chE.innerHTML='';sayE.classList.remove('on');actB.style.display='none';letE.classList.remove('on');try{for(let k=i;k<CFG.order.length;k++){amb(CFG.order[k]==='shop'?'paris':CFG.order[k]);await CH[CFG.order[k]]()}}catch(e){if(e!==ABORT)console.error(e)}}
-function openMenu(){menuE.innerHTML='';CFG.order.forEach((c,i)=>{const b=document.createElement('button');b.textContent=NAMES[c];b.onclick=()=>{menuE.classList.remove('on');restart(i)};menuE.appendChild(b)});menuE.classList.add('on')}
+ async swiss(){await fade(1);setWorld('swiss');place(0,1.6,12,0);HG.visible=true;holdPose();await fade(0,1.6);
+ await say(CFG.T.swiss1,{fx:{0:()=>{SFX.wind(5,.05,500);SFX.cowbell(.03)},1:()=>setTimeout(()=>SFX.cowbell(.03),700),2:()=>SFX.chimes(),3:()=>{SFX.cowbell(.025);setTimeout(()=>SFX.cowbell(.02),900)},4:()=>SFX.steps(3,'nepal')}});
+ await Promise.all([walk(-21,.95),say(CFG.T.swiss2,{ms:4000,fx:{0:()=>SFX.steps(4,'nepal'),1:()=>{SFX.crackle(3);SFX.pluck(392,.03,2.5)}}})]);
+ const q=await ask("A wooden table on a snowy terrace. What shall we share?",["🫕 Cheese fondue, two forks","☕ Two mugs of hot chocolate","🍫 A bar of Swiss chocolate"]);
+ await sit(6.6,-24,[mkFondue,mkCocoa,mkChoc][q],[CFG.T.swissFood[q]].concat(CFG.T.swissTable),{0:[()=>{SFX.sizzle(2);setTimeout(SFX.clink,900)},SFX.pour,()=>{SFX.knock();setTimeout(SFX.clink,300)}][q],1:()=>SFX.wind(6,.03,400)});
+ await Promise.all([walk(-60,1),say(CFG.T.swiss3,{ms:4200,fx:{1:()=>SFX.cowbell(.03)}})]);
+ await btn("Board the train 🚂");await boardTrain();
+ await say(CFG.T.swissTrain1);
+ await Promise.all([rideTrain(),say(CFG.T.swissTrain2,{ms:4300,fx:{0:()=>SFX.pluck(330,.03,2.5),1:()=>SFX.cowbell(.025)}})]);
+ await alightTrain();
+ await say(CFG.T.swissView,{ms:4000,fx:{0:()=>SFX.wind(6,.05,500),2:()=>SFX.chimes()}});
+ await say(CFG.T.swissHorn);
+ await btn("Blow the alphorn 🏔️");const hc=alphornCall();
+ await say(CFG.T.swissEnd,{ms:4400,gap:900});await hc;
+ await embrace();await fade(1,2.4)},
+async aurora(){await fade(1);setWorld('aurora');place(0,1.6,12,0);HG.visible=true;holdPose();await fade(0,1.6);
+ await say(CFG.T.aurora1,{fx:{0:()=>SFX.wind(5,.04,350),2:()=>SFX.bowl(),3:()=>SFX.wind(6,.03,300),4:()=>SFX.steps(3,'nepal')}});
+ await Promise.all([walk(-21,.95),say(CFG.T.aurora2,{ms:4000,fx:{0:()=>SFX.steps(5,'nepal'),1:()=>SFX.crackle(4)}})]);
+ const q=await ask("A wooden table beside a crackling fire. What shall we share?",["☕ Two mugs of hot chocolate","🫖 A pot of spiced berry tea","🥐 Warm cinnamon buns"]);
+ await sit(6.6,-24,[mkCocoa,mkChai,mkBun][q],[CFG.T.auroraFood[q]].concat(CFG.T.auroraTable),{0:[SFX.pour,SFX.pour,SFX.spoon][q],1:()=>SFX.crackle(6),2:()=>SFX.wind(6,.03,300)});
+ await Promise.all([walk(-92,1),say(CFG.T.aurora3,{ms:4400,fx:{0:()=>SFX.crackle(3),2:()=>SFX.chimes()}})]);
+ await btn("Lie back and look up 🌌");await lieBack();
+ await say(CFG.T.auroraLie,{ms:4400,gap:800});
+ await say(CFG.T.auroraStar,{ms:2800});
+ await btn("Make a wish ✨");await shootingStar();
+ await say(CFG.T.auroraWish);
+ await tw(k=>{lp=mix(.95,.15,k)},1800);
+ await say(CFG.T.auroraEnd,{ms:4400,gap:900});
+ await embrace();await fade(1,2.4)},
+async finale(){await fade(1);setWorld('finale');place(0,1.6,2,0);HG.visible=true;unhold();await fade(0,2);await reach();await say(CFG.T.final,{ms:4600,gap:900,keep:true});await sleep(3500);sayE.classList.remove('on');await showPassport();const a=await ask("Where would you like to go?",["Revisit a chapter","Back to our website"]);if(a===0)openMenu();else leave()}};
+/* ===================== PASSPORT ===================== */
+const PPNAME='Aaradhya';
+const PPD={paris:{n:'PARIS',c:'FRANCE',e:'🥐',col:'#2f5fb3',r:-7},rome:{n:'ROME',c:'ITALY',e:'🪙',col:'#b3392f',r:5},greece:{n:'GREECE',c:'SUNSET',e:'🌅',col:'#1f7a9a',r:-4},jaipur:{n:'JAIPUR',c:'INDIA',e:'🛶',col:'#c2467a',r:6},nepal:{n:'NEPAL',c:'HIMALAYAS',e:'🏔️',col:'#2f7a4a',r:-6},swiss:{n:'ALPS',c:'SWITZERLAND',e:'🚂',col:'#c0392b',r:4},japan:{n:'KYOTO',c:'JAPAN',e:'🌸',col:'#d06a8a',r:-5},aurora:{n:'LAPLAND',c:'NORTHERN LIGHTS',e:'🌌',col:'#2a8a6a',r:7},home:{n:'HOME',c:'OUR FUTURE',e:'🏡',col:'#8a5a2a',r:-3}};
+let PPS={};try{PPS=JSON.parse(localStorage.getItem('dd_passport')||'{}')}catch(e){}
+const ppCss=document.createElement('style');ppCss.textContent='.ppm,.ppo{position:absolute;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;opacity:0;transition:opacity .5s;pointer-events:none;font-family:"Cormorant Garamond",Georgia,serif}.ppm.on,.ppo.on{opacity:1}.ppo{background:rgba(8,6,16,.88);pointer-events:auto;overflow:auto;padding:20px}.ppm{background:#050816}.ppc,.ppb{background:#f3ead6;color:#3a2a1a;border-radius:14px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}.ppc small,.ppb small{letter-spacing:.35em;font-size:.8rem;opacity:.7}.ppc p,.ppb p{margin:10px 0 0;font-style:italic;font-size:1.15rem}.ppb{width:min(440px,92vw)}.ppb h2{margin:4px 0 2px;font-size:1.7rem;letter-spacing:.12em}.ppg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.pps{border:3px double var(--c);color:var(--c);border-radius:10px;padding:8px 4px;transform:rotate(var(--r));font-weight:700;line-height:1.15;background:rgba(255,255,255,.35);min-height:96px;display:grid;place-content:center}.pps b{font-size:1.9rem}.pps i{font-style:normal;font-size:.95rem;letter-spacing:.08em}.pps em{font-size:.62rem;letter-spacing:.1em;opacity:.85}.pps.big{padding:14px 26px;min-width:190px}.pps.big b{font-size:3rem}.pps.big i{font-size:1.2rem}.pps.no{border-style:dashed;border-color:#b9ab90;color:#b9ab90;font-weight:400}.ppm.on .pps.big{animation:ppdrop .5s .3s cubic-bezier(.2,1.4,.4,1) both}@keyframes ppdrop{from{transform:scale(2.6) rotate(calc(var(--r) + 25deg));opacity:0}to{transform:scale(1) rotate(var(--r));opacity:1}}.ppb button{font:inherit;font-size:1.1rem;margin-top:6px;padding:8px 26px;border:0;border-radius:999px;background:#c2467a;color:#fff;cursor:pointer}';document.head.appendChild(ppCss);
+function ppStamp(k,big){const d=PPD[k],has=PPS[k];if(!has)return'<div class="pps no" style="--r:'+d.r+'deg"><b>·</b><em>NOT YET</em></div>';return'<div class="pps'+(big?' big':'')+'" style="--c:'+d.col+';--r:'+d.r+'deg"><b>'+d.e+'</b><i>'+d.n+'</i><em>'+d.c+'</em><em>'+has+'</em></div>'}
+function ppSave(){try{localStorage.setItem('dd_passport',JSON.stringify(PPS))}catch(e){}}
+function ppShow(html,cls){const o=document.createElement('div');o.className=cls;o.innerHTML=html;D.appendChild(o);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));return o}
+async function stampIt(c){const d=PPD[c];if(!d)return;const g=gen;PPS[c]=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();ppSave();
+ const o=ppShow('<div class="ppc"><small>PASSPORT</small><div style="margin:12px 0">'+ppStamp(c,1)+'</div><p>Stamp collected</p></div>','ppm');setTimeout(()=>{if(dac)SFX.thud()},800);await sleep(3200);o.classList.remove('on');await sleep(500);o.remove();if(g!==gen)throw ABORT}
+function showPassport(){return new Promise(res=>{const ks=Object.keys(PPD),n=ks.filter(k=>PPS[k]).length;
+ const o=ppShow('<div class="ppb"><small>PASSPORT</small><h2>'+PPNAME.toUpperCase()+'</h2><small>ISSUED BY PRATIK · VALID FOREVER</small><div class="ppg">'+ks.map(k=>ppStamp(k)).join('')+'</div><p>'+n+' of '+ks.length+' places, and 1 us.'+(n<ks.length?' Keep exploring to fill the last pages.':'')+'</p><button>Close</button></div>','ppo');
+ if(dac)SFX.chimes();o.querySelector('button').onclick=()=>{o.classList.remove('on');setTimeout(()=>{o.remove();res()},500)}})}
+/* ===================== PHOTOS + ALBUM ===================== */
+let curCh='',phBusy=false,US=null,ALB=null,albMem=[];
+const PCAP={paris:'Us in Paris',shop:'Us at the flower shop',rome:'Us in Rome',greece:'Us in Greece',jaipur:'Us in Jaipur',nepal:'Us in the Himalayas',swiss:'Us in Switzerland',japan:'Us in Kyoto',aurora:'Us under the northern lights',home:'Us at our little home',finale:'Us, always'};
+const phCss=document.createElement('style');phCss.textContent='.phot #dsay,.phot #dch,.phot #dact,.phot #dtop,.phot #dvig{visibility:hidden}.phc{position:absolute;inset:0;z-index:8;display:grid;place-content:center;text-align:center;color:#fff;font:600 7rem "Cormorant Garamond",Georgia,serif;text-shadow:0 4px 30px rgba(0,0,0,.6);pointer-events:none}.phc small{display:block;font-size:1.3rem;font-style:italic;font-weight:500;margin-top:4px}.phf{position:absolute;inset:0;z-index:8;background:#fff;pointer-events:none;animation:phf .6s ease-out forwards}@keyframes phf{from{opacity:.95}to{opacity:0}}.phv{position:absolute;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;background:rgba(8,6,16,.82);opacity:0;transition:opacity .5s;font-family:"Cormorant Garamond",Georgia,serif;color:#f6e9ee;text-align:center;padding:16px}.phv.on{opacity:1}.phv img{max-width:min(86vw,520px);max-height:66vh;border-radius:3px;box-shadow:0 18px 60px rgba(0,0,0,.6);transform:rotate(-1.5deg);animation:phin .7s cubic-bezier(.2,1.2,.4,1) both}@keyframes phin{from{transform:scale(.7) rotate(-6deg);opacity:0}to{transform:rotate(-1.5deg);opacity:1}}.phv p{margin:14px 0 8px;font-style:italic;font-size:1.2rem}.phb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.phb button,.alb button{font:inherit;color:#f6e9ee;background:rgba(255,255,255,.1);border:1px solid rgba(242,166,192,.55);border-radius:999px;padding:8px 18px;cursor:pointer}.alb{position:fixed;inset:0;z-index:10050;background:rgba(8,6,16,.95);color:#f6e9ee;font-family:"Cormorant Garamond",Georgia,serif;overflow:auto;padding:18px;opacity:0;transition:opacity .4s;padding-top:calc(18px + env(safe-area-inset-top,0px))}.alb.on{opacity:1}.albh{display:flex;align-items:center;gap:12px;margin-bottom:16px}.albh b{font-size:1.7rem;flex:1}.albg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.albg figure{margin:0;background:#fbf6ec;color:#3a2a2a;padding:6px 6px 4px;border-radius:3px;cursor:pointer;transform:rotate(var(--r,0deg));box-shadow:0 6px 18px rgba(0,0,0,.5)}.albg figure:nth-child(3n){--r:1.6deg}.albg figure:nth-child(3n+1){--r:-1.4deg}.albg img{width:100%;display:block}.albg figcaption{font-size:.8rem;text-align:center;font-style:italic;padding-top:3px}.albe{text-align:center;margin-top:20vh;font-size:1.3rem;font-style:italic}.albl{position:fixed;inset:0;z-index:10060;background:rgba(8,6,16,.97);display:grid;place-content:center;justify-items:center;gap:12px;padding:14px}.albl img{max-width:94vw;max-height:76vh;border-radius:3px}';document.head.appendChild(phCss);
+(()=>{SFX.shutter=()=>{if(!dac)return;const t=dac.currentTime;[0,.07].forEach(o=>{const sr=dac.createBufferSource();sr.buffer=nb;const f=dac.createBiquadFilter();f.type='highpass';f.frequency.value=2500;const g=dac.createGain();g.gain.setValueAtTime(.12,t+o);g.gain.exponentialRampToValueAtTime(.0001,t+o+.05);sr.connect(f);f.connect(g);g.connect(dm);sr.start(t+o);sr.stop(t+o+.06)})}})();
+/* --- both of us, low-poly, for the photo --- */
+function rod(g,a,b,r,c){const A=new T.Vector3(a[0],a[1],a[2]),B=new T.Vector3(b[0],b[1],b[2]),d=B.clone().sub(A),m=new T.Mesh(new T.CylinderGeometry(r,r*.88,d.length(),8),M(c));m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(m);return m}
+function mkPerson(o){const g=new T.Group(),H=o.h,s=o.s,sk=o.skin,Y=y=>y*H,sw=o.dress?.17:.23,sl=o.sleeve||o.top;
+ if(o.dress){[-1,1].forEach(k=>{rod(g,[k*.07,.08,0],[k*.07,Y(.5),0],.05,sk);box(.1,.06,.22,o.shoe,k*.07,.03,.05,g)});cyl(.16,.31,Y(.56),o.dress,0,Y(.74),0,g,18);cyl(.14,.12,Y(.4),o.dress,0,Y(1.2),0,g,14);sph(.15,sl,0,Y(1.38),0,1.1,.3,.6,g)}
+ else{[-1,1].forEach(k=>{rod(g,[k*.09,.08,0],[k*.09,Y(.86),0],.07,o.bot);box(.12,.07,.25,o.shoe,k*.09,.035,.05,g)});cyl(.2,.17,Y(.62),o.top,0,Y(1.13),0,g,16);sph(.22,o.top,0,Y(1.4),0,1,.38,.62,g)}
+ cyl(.045,.05,Y(.1),sk,0,Y(1.47),0,g,8);
+ const hd=new T.Group();hd.position.set(0,Y(1.52),0);hd.rotation.z=-s*.1;g.add(hd);const hy=y=>Y(y)-Y(1.52);
+ sph(.118,sk,0,hy(1.6),0,1,1.1,1,hd);sph(.125,o.hair,0,hy(1.635),-.014,1.04,.98,1.06,hd);box(.2,.04,.06,o.hair,0,hy(1.7),.09,hd);
+ if(o.long){sph(.13,o.hair,0,hy(1.38),-.075,.95,2.3,.5,hd);[-1,1].forEach(k=>sph(.05,o.hair,k*.115,hy(1.5),0,1,2.2,1,hd))}
+ [-1,1].forEach(k=>sph(.011,0x2a1a18,k*.042,hy(1.615),.107,1,1.1,.6,hd));
+ const sm=new T.Mesh(new T.TorusGeometry(.028,.005,6,12,Math.PI),M(0xa04a4a));sm.rotation.z=Math.PI;sm.position.set(0,hy(1.585),.112);hd.add(sm);
+ if(o.long)[-1,1].forEach(k=>sph(.02,0xf08a9a,k*.07,hy(1.59),.1,1,.7,.3,hd));
+ const hand=(x,y,z)=>sph(.04,sk,x,y,z,1,1.1,.9,g);
+ rod(g,[s*sw,Y(1.38),0],[s*(sw+.05),Y(1.12),.02],.042,sl);rod(g,[s*(sw+.05),Y(1.12),.02],[s*.33,.88,.07],.038,sl);hand(s*.33,.86,.07);
+ rod(g,[-s*sw,Y(1.38),0],[-s*(sw+.05),Y(1.12),0],.042,sl);rod(g,[-s*(sw+.05),Y(1.12),0],[-s*(sw+.06),Y(.9),.03],.038,sl);hand(-s*(sw+.06),Y(.86),.03);
+ return g}
+function getUs(){if(US)return US;US=new T.Group();const a=mkPerson({h:1,s:1,skin:CFG.hisSkin,top:CFG.coat,bot:0x2c3347,shoe:0x20201f,hair:0x16100d});a.position.x=-.33;const b=mkPerson({h:.93,s:-1,skin:CFG.herSkin,dress:0xd9607a,sleeve:0xf1e4d4,shoe:0xf0e6d8,hair:0x1a0f0c,long:true});b.position.x=.33;US.add(a,b);US.traverse(o=>{if(o.isMesh)o.castShadow=true});return US}
+const solid=h=>h.object.isMesh&&!water.includes(h.object);
+function groundAt(x,y,z){const rc=new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(0,-1,0),0,14);rc.camera=cam;const h=rc.intersectObject(wg,true).filter(h=>h.object.isMesh);if(!h.length||water.includes(h[0].object))return null;return h[0].point.y}
+function clearAhead(dd){const o=cam.getWorldPosition(new T.Vector3()),wp=rig.localToWorld(new T.Vector3(0,0,-dd)),d=new T.Vector3(wp.x-o.x,0,wp.z-o.z).normalize(),rc=new T.Raycaster(o,d,0,Math.max(.1,dd-.35));rc.camera=cam;return rc.intersectObject(wg,true).filter(solid).length===0}
+/* --- saving: IndexedDB, with an in-memory fallback --- */
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('dd_album',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function albAll(){let a=[];try{const d=await idb();a=await new Promise((res,rej)=>{const q=d.transaction('p').objectStore('p').getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){}return a.concat(albMem).sort((x,y)=>y.id-x.id)}
+async function albPut(r){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(r);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch(e){albMem.push(r);return false}}
+async function albDel(id){albMem=albMem.filter(r=>r.id!==id);try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('p','readwrite');t.objectStore('p').delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+async function polaroid(shot,cap){try{await document.fonts.load('italic 600 40px "Cormorant Garamond"')}catch(e){}
+ const im=await loadImg(shot),k=Math.min(1,900/im.width),pw=Math.round(im.width*k),ph=Math.round(im.height*k),m=Math.round(pw*.05),b=Math.round(pw*.2),c=document.createElement('canvas');c.width=pw+m*2;c.height=ph+m+b;const x=c.getContext('2d');
+ x.fillStyle='#fbf6ec';x.fillRect(0,0,c.width,c.height);x.drawImage(im,m,m,pw,ph);x.textAlign='center';x.fillStyle='#3a2a2a';x.font='italic 600 '+Math.round(pw*.075)+'px "Cormorant Garamond",Georgia,serif';x.fillText(cap,c.width/2,ph+m+b*.5);
+ x.fillStyle='#8a6a6a';x.font='500 '+Math.round(pw*.034)+'px "Cormorant Garamond",Georgia,serif';x.fillText('Pratik & '+PPNAME+' \u00b7 '+new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase(),c.width/2,ph+m+b*.78);
+ const img=c.toDataURL('image/jpeg',.88),t=document.createElement('canvas'),tk=300/c.width;t.width=300;t.height=Math.round(c.height*tk);t.getContext('2d').drawImage(c,0,0,t.width,t.height);return{img:img,th:t.toDataURL('image/jpeg',.8)}}
+/* --- the photo itself --- */
+async function takePhoto(){
+ if(phBusy||!on||!wg||!curW||paused||parseFloat(fadeE.style.opacity||1)>.4||letE.classList.contains('on'))return;
+ phBusy=true;const hv=HG.visible,key=curCh||curW,cab=wg.userData.cab&&wg.userData.cab.visible;paused=true;D.classList.add('phot');HG.visible=false;if(dac&&dac.state==='suspended')dac.resume();
+ const us=getUs(),L=new T.PointLight(0xfff0e0,1.15,9);rig.updateMatrixWorld(true);let dd=cab?1.15:2.4;
+ if(!cab){for(const c of [2.4,1.9,1.45]){dd=c;if(clearAhead(c))break}}
+ const wp=rig.localToWorld(new T.Vector3(0,0,-dd)),g=groundAt(wp.x,rig.position.y+.3,wp.z),gy=(g!==null&&g<rig.position.y-.5)?g:rig.position.y-1.6;
+ us.position.set(0,gy-rig.position.y,-dd);L.position.set(0,.4,-dd+1.4);rig.add(us,L);cam.rotation.x=.06;
+ const co=document.createElement('div');co.className='phc';D.appendChild(co);
+ for(const n of [3,2,1]){co.innerHTML=n+'<small>hold hands, smile</small>';if(dac)tn(84,.2,.05,'sine');await sleep(800)}
+ co.remove();const fl=document.createElement('div');fl.className='phf';D.appendChild(fl);SFX.shutter();
+ R.render(sc,cam);const shot=cv.toDataURL('image/jpeg',.92);
+ rig.remove(us,L);HG.visible=hv;D.classList.remove('phot');paused=false;setTimeout(()=>fl.remove(),700);
+ try{const cap=PCAP[key]||'Us',p=await polaroid(shot,cap),rec={id:Date.now(),k:key,cap:cap,img:p.img,th:p.th};const ok=await albPut(rec);showPhoto(rec,ok)}catch(e){console.error(e)}
+ phBusy=false}
+function showPhoto(rec,ok){const o=ppShow('<img src="'+rec.img+'" alt="'+rec.cap+'"><p>'+(ok?'Saved to our album \ud83d\udc97':'In our album for now. Download it to keep it.')+'</p><div class="phb"><button data-a="dl">Download</button><button data-a="al">Open album</button><button data-a="x">Keep exploring</button></div>','phv');
+ const cl=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),500)};
+ o.querySelector('[data-a=dl]').onclick=()=>dlPhoto(rec);o.querySelector('[data-a=al]').onclick=()=>{cl();openAlbum()};o.querySelector('[data-a=x]').onclick=cl}
+function dlPhoto(rec){const a=document.createElement('a');a.href=rec.img;a.download=rec.cap.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg';document.body.appendChild(a);a.click();a.remove()}
+async function sharePhoto(rec){try{const b=await(await fetch(rec.img)).blob(),f=new File([b],'us.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:rec.cap});return true}}catch(e){}return false}
+/* --- the album --- */
+async function openAlbum(){if(ALB)return;const list=await albAll(),o=document.createElement('div');o.className='alb';ALB=o;
+ o.innerHTML='<div class="albh"><b>Our album \ud83d\udcf8</b><span>'+list.length+(list.length===1?' memory':' memories')+'</span><button class="albx">Close</button></div>'+(list.length?'<div class="albg">'+list.map(r=>'<figure data-id="'+r.id+'"><img src="'+r.th+'" alt=""><figcaption>'+r.cap+'</figcaption></figure>').join('')+'</div>':'<p class="albe">No photos yet.<br>Tap \ud83d\udcf8 in any place to take one together.</p>');
+ document.body.appendChild(o);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));o.querySelector('.albx').onclick=closeAlbum;
+ o.querySelectorAll('figure').forEach(f=>f.onclick=()=>openPhoto(list.find(r=>String(r.id)===f.dataset.id)))}
+function closeAlbum(){const o=ALB;if(!o)return;ALB=null;o.classList.remove('on');setTimeout(()=>o.remove(),400)}
+function openPhoto(rec){if(!rec)return;const l=document.createElement('div');l.className='albl';l.innerHTML='<img src="'+rec.img+'" alt="'+rec.cap+'"><div class="phb"><button data-a="sh">Share</button><button data-a="dl">Download</button><button data-a="de">Delete</button><button data-a="x">Back</button></div>';document.body.appendChild(l);
+ l.querySelector('[data-a=x]').onclick=()=>l.remove();l.querySelector('[data-a=dl]').onclick=()=>dlPhoto(rec);l.querySelector('[data-a=sh]').onclick=async()=>{if(!await sharePhoto(rec))dlPhoto(rec)};
+ l.querySelector('[data-a=de]').onclick=async()=>{await albDel(rec.id);l.remove();closeAlbum();setTimeout(openAlbum,450)}}
+$('dphoto').onclick=takePhoto;{const ab=$('albumbtn');if(ab)ab.onclick=openAlbum}
+async function play(i){const g=++gen;chE.innerHTML='';sayE.classList.remove('on');actB.style.display='none';letE.classList.remove('on');try{for(let k=i;k<CFG.order.length;k++){curCh=CFG.order[k];amb(CFG.order[k]==='shop'?'paris':CFG.order[k]);await CH[CFG.order[k]]();await stampIt(CFG.order[k])}}catch(e){if(e!==ABORT)console.error(e)}}
+function openMenu(){menuE.innerHTML='';CFG.order.forEach((c,i)=>{const b=document.createElement('button');b.textContent=NAMES[c];b.onclick=()=>{menuE.classList.remove('on');restart(i)};menuE.appendChild(b)});const pb=document.createElement('button');pb.textContent='📘 Passport';pb.onclick=()=>{menuE.classList.remove('on');showPassport()};menuE.appendChild(pb);const ab=document.createElement('button');ab.textContent='📸 Album';ab.onclick=()=>{menuE.classList.remove('on');openAlbum()};menuE.appendChild(ab);menuE.classList.add('on')}
 async function restart(i){gen++;await new Promise(r=>setTimeout(r,60));fadeE.style.opacity=1;holding=false;setTimeout(()=>play(i),400)}
 /* ---------- init / loop ---------- */
 function init(){T=THREE;SGm=new T.SphereGeometry(1,14,10);CYL=new T.CylinderGeometry(1,1,1,8);
@@ -2800,8 +3001,9 @@ const rp=rig.position;if(curW==='nepal'&&rp.z<NZ0)rp.y=1.6+nepH0(rp.z);sky.posit
 if(curW==='japan'){const k=ss(rp.z,-4,-78);if(Math.abs(k-envK)>.004){envK=k;applyEnv('jday','jdusk',k)}} 
 if(curW==='rome'){const k=ss(rp.z,-6,-72);if(Math.abs(k-envK)>.004){envK=k;applyEnv('rome','rdusk',k)}}
 if(curW==='greece'||curW==='jaipur'){const k=ss(rp.z,-8,-112),J=curW==='jaipur';if(Math.abs(k-envK)>.004){envK=k;applyEnv(J?'jpgold':'gday',J?'jpdusk':'gdusk',k)}}
+if(curW==='swiss'){const k=ss(rp.z,-30,-170);if(Math.abs(k-envK)>.004){envK=k;applyEnv('sday','sdusk',k)}}
 if(curW==='nepal'){const k=ss(rp.z,-112,-186);if(Math.abs(k-envK)>.004){envK=k;applyEnv('nday','ndusk',k)}}
-if(wg){const u=wg.userData;if(u.fj)u.fj.forEach(j=>{const k=(t*.7+j.p)%1,s=Math.sin(k*Math.PI),f=1+k*j.o;j.s.position.set(j.x*f,j.y+4*j.h*k*(1-k)-j.dy*k,j.z*f);j.s.material.opacity=.85*s});if(u.mill)u.mill.rotation.z+=dt*.5;if(u.fl)u.fl.forEach(c=>{c.position.y+=c.userData.v*dt;if(c.position.y>36)c.position.y=2})}
+if(wg){const u=wg.userData;if(u.tick)u.tick(t,dt,rp);if(u.fj)u.fj.forEach(j=>{const k=(t*.7+j.p)%1,s=Math.sin(k*Math.PI),f=1+k*j.o;j.s.position.set(j.x*f,j.y+4*j.h*k*(1-k)-j.dy*k,j.z*f);j.s.material.opacity=.85*s});if(u.mill)u.mill.rotation.z+=dt*.5;if(u.fl)u.fl.forEach(c=>{c.position.y+=c.userData.v*dt;if(c.position.y>36)c.position.y=2})}
 const pa=petP.geometry.attributes.position.array;for(let i=0;i<petN;i++){const p=petA[i];p.y-=p.v*dt;p.x+=Math.sin(t*.8+p.p)*dt*.6;if(p.y<0){p.y=12;p.x=rnd(-14,14);p.z=rnd(-30,6)}pa[i*3]=rp.x+p.x;pa[i*3+1]=p.y+(curW==='nepal'?rp.y-1.6:0);pa[i*3+2]=rp.z+p.z-6}petP.geometry.attributes.position.needsUpdate=true;
 water.forEach(w=>{w.material.opacity=.8+Math.sin(t*1.5)*.05});steam.forEach(s=>{const k=(t*.4+s.p)%1;s.s.position.y=s.y+k*.5;s.s.material.opacity=.3*(1-k)});
 if(curW==='finale'&&wg)wg.children.forEach(c=>{if(c.userData.v){c.position.y+=c.userData.v*dt;if(c.position.y>16)c.position.y=1}});
