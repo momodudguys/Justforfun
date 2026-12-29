@@ -3578,15 +3578,15 @@ let data={},fails=0,loaded=false;const BEAT=300000,WIN=660000;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const seenKey='usSeen-'+other,getSeen=()=>{try{return +localStorage.getItem(seenKey)||0}catch(e){return 0}},setSeen=t=>{try{if(t>getSeen())localStorage.setItem(seenKey,String(t))}catch(e){}};
 function ago(ms){const m=Math.floor(ms/60000);if(m<1)return 'just now';if(m<60)return m+(m===1?' minute':' minutes')+' ago';const h=Math.floor(m/60);if(h<24)return h+(h===1?' hour':' hours')+' ago';const d=Math.floor(h/24);return d===1?'yesterday':d+' days ago'}
-function status(r){const d=data[r],isMe=r===me;let on,txt;
+function status(r){const isMe=r===me;let d=data[r];if(!isMe&&mqd&&(!d||mqd.t>=d.t-60000))d=mqd;let on,txt;
  if(isMe){on=!document.hidden;txt=on?'online now':'last seen just now'}
- else{const last=Math.max(d&&d.t||0,getSeen());on=!!(d&&d.on&&Date.now()-d.t<WIN);txt=on?'online now':last?'last seen '+ago(Date.now()-last):(loaded?'not online yet':'checking…')}
+ else{const last=Math.max(d&&d.t||0,getSeen());on=!!(d&&d.on&&Date.now()-d.t<(d===mqd?90000:WIN));txt=on?'online now':last?'last seen '+ago(Date.now()-last):(loaded?'not online yet':'checking…')}
  const song=on&&!isMe&&d&&d.s?'🎧 '+esc(String(d.s).slice(0,24)):'';return{on,txt,song}}
 function card(r){const p=US[r],s=status(r);return '<div class="ub '+r+(s.on?' on':'')+'"><span class="av" aria-hidden="true">'+p.emoji+'<i class="dot"></i></span><b>'+esc(p.name)+(r===me?' <em>(you)</em>':'')+'</b><small>'+s.txt+'</small>'+(s.song?'<small>'+s.song+'</small>':'')+'</div>'}
 function render(){const el=$('us');if(!el)return;el.innerHTML=card('her')+'<span class="uh" aria-hidden="true">💗</span>'+card('him');
  el.setAttribute('aria-label','Her status: '+status('her').txt+'. His status: '+status('him').txt);
- const h=$('ushint');if(h){const msg=blocked?'Today’s free status limit is used up, so your online status isn’t being sent.':fails>2?'Can’t reach the status service right now.':'';h.hidden=!msg;h.textContent=msg}}
-let blocked=false;
+ const h=$('ushint');if(h){const msg=blocked?'Today’s free status limit is used up, so your online status isn’t being sent.':fails>2?'Can’t reach the status service right now.':'';h.hidden=false;h.textContent=(link==='on'?'Live link connected':link==='off'?'Live link can’t connect on this network':'Live link connecting…')+(mqd?'':' · nothing heard from '+US[other].name+' on it yet')+(link!=='on'&&msg?' · '+msg:'')}}
+let blocked=false,mqd=null,link='connecting';
 async function put(on){try{const n=window.__mpNow,pay={on:on?1:0,s:on&&n&&n.p?n.t:''};
  if(FB)await fetch(FB+'/'+me+'.json',{method:'PUT',keepalive:true,body:JSON.stringify({t:{'.sv':'timestamp'},on:pay.on,s:pay.s})});
  else{const r=await fetch(NT+US.topic+'-'+me,{method:'POST',keepalive:true,body:JSON.stringify(pay)});blocked=r.status===429;render()}}catch(e){}}
@@ -3604,6 +3604,19 @@ function live(){if(sse||FB||!window.EventSource)return;try{sse=new EventSource(N
 render();put(!document.hidden);live();if(!sse)get();
 setInterval(()=>{if(!document.hidden){put(true);if(!sse)get()}},BEAT);setInterval(render,20000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)put(false);else{put(true);try{sse&&sse.close()}catch(e){}sse=null;live();if(!sse)get()}render()});addEventListener('pagehide',()=>put(false));
+/* second live channel: no daily message cap, keeps the last status for late visitors */
+{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
+sc.onerror=()=>{link='off';render()};
+sc.onload=()=>{const base='ou/'+US.topic+'/',mine=base+me,theirs=base+other;
+ const c=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'ou_'+me+'_'+Math.random().toString(16).slice(2,10),reconnectPeriod:4000,connectTimeout:15000,will:{topic:mine+'/bye',payload:'1',qos:0,retain:false}});
+ const beat=(on=!document.hidden)=>{if(!c.connected)return;const n=window.__mpNow;c.publish(mine,JSON.stringify({on:on?1:0,t:Date.now(),s:on&&n&&n.p?n.t:''}),{retain:true})};
+ c.on('connect',()=>{link='on';c.subscribe([theirs,theirs+'/bye']);beat();render()});
+ c.on('close',()=>{link='off';render()});
+ c.on('message',(tp,m,pk)=>{try{if(tp===theirs+'/bye'){if(mqd)mqd={t:Date.now(),on:false,s:''}}else{const v=JSON.parse(m.toString());mqd={t:pk.retain?+v.t||0:Date.now(),on:!!v.on,s:v.s||''};setSeen(mqd.t)}render()}catch(e){}});
+ setInterval(()=>{if(!document.hidden)beat()},30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!c.connected)c.reconnect();beat()});
+ addEventListener('pagehide',()=>beat(false))};
+document.head.appendChild(sc)}
 /* ask once whose phone this is, otherwise both count as Her */
 try{if(!localStorage.getItem('usRole')){const o=document.createElement('div');o.setAttribute('role','dialog');o.setAttribute('aria-label','Whose phone is this?');
 o.style.cssText='position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;gap:14px;text-align:center;padding:24px;background:#1b1030;color:#fff;font:1.3rem Georgia,serif';
