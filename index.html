@@ -1971,8 +1971,16 @@ intro.onclick=begin;$('aexit').onclick=leave;$('aback').onclick=leave;$('astay')
 const CFG={
  hisSkin:0xe3b595, herSkin:0xf2cbb0, coat:0x1d2c5e,           // his hand & her hand colours, his coat colour
  bouquets:[["Blush peonies",'p'],["White lilies",'l'],["Peonies & lilies ♡",'m']],   // her favourites
- order:['paris','shop','rome','greece','jaipur','nepal','swiss','japan','aurora','home','finale'],
+ order:['paris','shop','rome','greece','jaipur','nepal','maldives','como','swiss','japan','aurora','home','finale'],
  T:{
+  nepalDown:["We made it down, baby. Look, real houses, warm windows, smoke from the chimneys.","The aunties are waving. They want to know if we've eaten.","Stay close. I like walking through a little village with your hand in mine."],
+  mal1:["Open your eyes, baby. The Maldives.","Water so clear you can see the sand under it. Our villa is right on top of the sea.","No alarms. Just waves and you."],
+  mal2:["Look, dolphins. They showed up just for you.","And that white yacht out there? Ours for the evening."],
+  malEat:["Dinner with our feet in the sand.","You look better than the sunset. It's not even close."],
+  como1:["Lake Como, baby. Mountains, old villas, and very expensive cars.","Pick nothing, they're all ours today. But the red one is waiting for you."],
+  comoDrive:["Top down, hair flying. You're the prettiest thing on this road.","Slowly. There's nowhere we need to be."],
+  comoBoat:["A polished wooden boat, cream leather seats, just the two of us.","Those villas look like a dream. I'd still choose wherever you are."],
+  comoEat:["A table by the water, candles, too many forks.","To a peaceful life, baby. With you."],
   nepal1:["Okay, open your eyes, baby.","Namaste. Welcome to the Himalayas.","Cold, clean air. Soil under our boots. And mountains so tall they touch the sky.","No rush today. No phones, no worries. Just a long trail and your hand in mine.","Bistarai, bistarai, my love. That means slowly, slowly. It's how everyone treks here, one step at a time."],
   nepal2:["Look up, baby. All those little flags.","Blue, white, red, green, yellow. Prayer flags.","They say the wind carries the prayers on them out across the mountains.","I'd hang a thousand of them, with your name on every single one."],
   nepalWheel1:["Come here. A wall of prayer wheels.","Every spin sends a little prayer out into the world.","Spin them with me?"],
@@ -2047,7 +2055,7 @@ const CFG={
   letter:"My love,\n\nI don't know exactly what our future will look like.\n\nI don't know every place we'll visit, every challenge we'll face, or every dream we'll achieve.\n\nBut I know I want to keep discovering those things with you.\n\nI want to celebrate your happiest moments, listen when things feel heavy, and keep finding little ways to make you smile.\n\nI don't want to promise you a perfect life.\n\nI want to promise that our relationship is something I will keep caring for, nurturing, and choosing.\n\nAnd if one day we find ourselves in a little home somewhere, with flowers on the table and absolutely nothing important to do, I hope we look at each other and realize that we built something beautiful.\n\nUntil then, let's keep dreaming.\n\nOne place, one memory, one day at a time.\n\nI love you.",
   final:["Hey, pretty girl.","Thank you for coming on this little adventure with me.","I know it's only a little world inside a website.","But if it made you smile, if it made you feel a little less alone, or if it reminded you how much you mean to me, then I'm happy I made it.","One day, I hope we get to visit places like these for real.","I hope we get to walk beneath the cherry blossoms in Japan.","I hope we get to trek through the Himalayas, with soil on our boots and prayer flags above us.","I hope we get to see the mountains in Switzerland.","I hope we get to lie back in the snow and watch the northern lights dance.","I hope we get to toss a coin into a fountain in Rome, and come back every year.","I hope we get to watch the sun melt into the sea in Greece, just like this.","And I hope we get to make memories in places we haven't even dreamed of yet.","But wherever we end up, I hope we remember that the most important part was never the place.","It was us.","Thank you for being you, baby.","Take my hand whenever you're ready.","There's always room for you in our little world.","All my love, always. ♡"]
  }};
-const NAMES={paris:'Paris',shop:'The flower shop',rome:'Rome at golden hour',greece:'Greece at sunset',jaipur:'Jaipur, the Pink City',swiss:'Switzerland in the snow',aurora:'The northern lights',nepal:'Trek in the Himalayas',japan:'Kyoto in bloom',home:'Our little future',finale:'Our last little moment'};
+const NAMES={maldives:'The Maldives',como:'Lake Como',paris:'Paris',shop:'The flower shop',rome:'Rome at golden hour',greece:'Greece at sunset',jaipur:'Jaipur, the Pink City',swiss:'Switzerland in the snow',aurora:'The northern lights',nepal:'Trek in the Himalayas',japan:'Kyoto in bloom',home:'Our little future',finale:'Our last little moment'};
 /* ============================================================== */
 const D=$('date'),cv=$('dcv'),sayE=$('dsay'),actB=$('dact'),chE=$('dch'),fadeE=$('dfade'),menuE=$('dmenu'),loadE=$('dload'),letE=$('dletter'),fbE=$('dfb');
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2630,6 +2638,7 @@ function nVillage(w){
  const cx=-2,cz=-254,cy=nepH(cx,cz);box(3,.6,3,0xf3efe6,cx,cy+.3,cz,w);box(2.4,.6,2.4,0xf0ebe0,cx,cy+.9,cz,w);sph(1.2,0xf6f2ea,cx,cy+2,cz,1,.9,1,w);box(.8,.7,.8,0xd9a441,cx,cy+3.2,cz,w);cyl(0,.44,1.7,0xd9a441,cx,cy+4.3,cz,w,12);
  nFlags(w,[cx,cy+5.1,cz],[20,cy+1.6,cz-6],16,.8,0,w.userData.flg);nFlags(w,[cx,cy+5.1,cz],[-16,cy+1.6,cz-4],14,.8,0,w.userData.flg);
  let n=0,tries=0;while(n<12&&tries<200){tries++;const x=rnd(-45,45),z=rnd(-250,-320);if(hp.some(a=>Math.hypot(a[0]-x,a[1]-z)<8))continue;nPine(w,x,z,rnd(1.2,2));n++}}
+function nFolk(w){[[5,-259,0xc0392b],[1,-260,0x2f6aa8],[7,-255,0xd98a1f]].forEach(a=>lxFolk(w,a[0],nepH(a[0],a[1]),a[1],a[2]));for(let z=-246;z>-262;z-=4)[1,6].forEach(x=>glow(w,0xffc060,x,nepH(x,z)+2,z,.7,.9))}
 function nBalloon(w,x,y,z,s,pal){
  const pts=[[0,-1],[.2,-.96],[.42,-.82],[.68,-.48],[.88,-.02],[.95,.34],[.8,.76],[.46,1.06],[0,1.22]].map(a=>new T.Vector2(a[0],a[1])),g=new T.LatheGeometry(pts,16),np=pts.length,n=g.attributes.position.count,col=new Float32Array(n*3);
  for(let i=0;i<n;i++){const c=new T.Color(pal[Math.floor(Math.floor(i/np)/2)%pal.length]);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
@@ -2736,7 +2745,7 @@ function bNepal(w){
   nFlags(w,[cx,cy0+4.4,cz],[-9.5,cy0+1.0,cz-4],13,.4,0,fl);nFlags(w,[cx,cy0+4.4,cz],[2.6,cy0+1.4,cz-5],11,.4,0,fl)}
  nBridge(w,fl);
  [[-8,-92,.9,1],[-12,-100,.4,.85],[12,-82,3.5,.55]].forEach(a=>nYak(w,a[0],a[1],a[2],a[3]));w.userData.pal=nYak(w,10,-90,0,1.05);
- nTea(w,fl);nSummit(w,fl);nVillage(w);nBalloons(w);nRainbow(w);nMeadow(w);nBfly(w);nMerge(w)}
+ nTea(w,fl);nSummit(w,fl);nVillage(w);nFolk(w);nBalloons(w);nRainbow(w);nMeadow(w);nBfly(w);nMerge(w)}
 async function yakPet(p){const y0=p.position.y;if(dac){SFX.yakPetFx();[43,48].forEach((m,i)=>setTimeout(()=>tn(m,1.1,.07,'triangle',.05),i*350))}
  const hs=[0,1,2,3,4].map(i=>glow(wg,0xff8fb4,p.position.x-1+rnd(-.25,.25),1.5+i*.08,p.position.z+rnd(-.3,.3),.5,0));
  const bp=[0,1,2].map(()=>glow(wg,0xeaf3ff,p.position.x-1.35,1.0,p.position.z,.3,0));
@@ -2750,12 +2759,39 @@ const mkLassi=()=>{const g=new T.Group(),gl=new T.MeshLambertMaterial({color:0xe
 const mkKulfi=()=>{const g=new T.Group();cyl(.2,.18,.015,0xf6f1e8,0,0,0,g,20);cyl(.21,.21,.004,0xd9a441,0,.01,0,g,20);const kf=new T.MeshLambertMaterial({color:0xcfe2a8});cyl(.055,.062,.13,kf,0,.08,0,g,14);sph(.062,0xcfe2a8,0,.15,0,1,.8,1,g);for(let i=0;i<9;i++){const a=i/9*6.283;sph(.009,0x6f9a3a,Math.cos(a)*.052,.1+(i%3)*.03,Math.sin(a)*.052,1,.7,1,g)}sph(.012,0xd9a441,0,.205,0,1,1,1,g);[-1,1].forEach(s=>{const sp=cyl(.006,.006,.2,0xc9ccd2,s*.1,.03,.1,g,6);sp.rotation.z=s*1.3;sph(.02,0xc9ccd2,s*.19,.012,.1,1,.4,1.3,g)});return g};
 const mkDal=()=>{const g=new T.Group();cyl(.2,.19,.015,0xc9ccd2,0,0,0,g,18);sph(.08,0xfffaf0,-.04,.045,0,1,.6,1,g);cyl(.05,.04,.04,0xc9ccd2,.1,.03,.07,g,10);cyl(.045,.045,.005,0xe0a82e,.1,.052,.07,g,10);cyl(.04,.035,.035,0xc9ccd2,.08,.028,-.08,g,10);cyl(.036,.036,.005,0x4f9a4a,.08,.047,-.08,g,10);cyl(.035,.03,.03,0xc9ccd2,-.1,.025,-.1,g,10);cyl(.03,.03,.005,0xd9742a,-.1,.042,-.1,g,10);return g};
 
-const BUILD={paris:bParis,japan:bJapan,home:bHome,finale:bFinal,rome:bRome,greece:bGreece,jaipur:bJaipur,swiss:bSwiss,aurora:bAurora,nepal:bNepal};
+let NFLY=false;
+async function nepFly(x,y,z,p,ms){NFLY=true;const a=rig.position.clone(),p0=lp;await tw(k=>{rig.position.set(mix(a.x,x,k),mix(a.y,y,k),mix(a.z,z,k));lp=mix(p0,p,k)},ms)}
+function lxFolk(w,x,y,z,c){cyl(.16,.34,1,c,x,y+.5,z,w);sph(.17,0xc98e68,x,y+1.17,z,1,1,1,w);sph(.18,0x231712,x,y+1.25,z-.03,1,.8,1,w)}
+function lxSea(w,y,c){const m=new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshLambertMaterial({color:c,transparent:true,opacity:.85}));m.rotation.x=-PI2;m.position.y=y;w.add(m);water.push(m)}
+function lxTable(w,x,z){const t=cyl(.62,.62,.06,0xfaf6ee,x,.79,z,w,20);cyl(.06,.1,.78,0xc9a24a,x,.39,z,w);w.userData.table=t;
+ [-.3,.3].forEach(d=>{cyl(.02,.02,.2,0xfff4dc,x+.1,.92,z+d,w,6);glow(w,0xffc060,x+.1,1.06,z+d,.3,.9);cyl(.045,.012,.11,0xdfeef5,x+.28,.9,z+d*.6,w,8)})}
+function lxBoat(w,x,y,z,hull,len){const g=new T.Group();g.position.set(x,y,z);box(1.7,.55,len,hull,0,0,0,g);const b=cyl(0,1.2,2,hull,0,0,-len/2-1,g,4);b.rotation.set(-PI2,Math.PI/4,0);b.scale.z=.33;box(1.5,.08,len-.4,0xc9894a,0,.31,0,g);box(1.2,.25,.5,0xf3e8d0,0,.45,len/2-.8,g);box(1.3,.3,.06,0xbfe4f2,0,.5,-len/4,g);w.add(g);return g}
+function lxPalm(w,x,z){cyl(.12,.22,4.4,0x8a6a44,x,2.2,z,w,7);for(let i=0;i<7;i++){const a=i*.9,l=sph(1,0x2f8f4a,x+Math.cos(a)*.9,4.35,z+Math.sin(a)*.9,1.25,.09,.3,w);l.rotation.set(0,-a,-.3)}}
+function bMaldives(w){lxSea(w,-.7,0x22c3cf);
+ box(3,.14,52,0xa9784e,0,-.07,-12,w);for(let z=12;z>-38;z-=4)[-1.4,1.4].forEach(x=>{cyl(.08,.08,1.4,0x6b4a30,x,-.4,z,w,6);sph(.07,0xffd890,x,.6,z,1,1,1,w);cyl(.02,.02,.6,0x6b4a30,x,.3,z,w,5)});
+ [2,-14,-30].forEach(z=>[-7,7].forEach(x=>{box(4.6,.2,4.6,0xa9784e,x,.1,z,w);box(3.6,1.9,3.4,0xf4e6cc,x,1.15,z,w);const r=cyl(0,3.4,1.9,0xc9a060,x,3,z,w,4);r.rotation.y=Math.PI/4;box(.06,1.3,1.6,0x8fd8e8,x-Math.sign(x)*1.81,.9,z,w);box(Math.abs(x)-3.5,.1,1,0xa9784e,x/2-Math.sign(x)*.3,0,z,w)}));
+ cyl(15,17,.8,0xf6dfae,0,-.42,-52,w,32);[[-7,-47],[8,-49],[-10,-57],[9,-60],[0,-64]].forEach(a=>lxPalm(w,a[0],a[1]));
+ lxTable(w,3,-50);for(let i=0;i<14;i++){const a=i/14*6.28;sph(.06,0xff6f91,3+Math.cos(a)*1.5,.05,-50+Math.sin(a)*1.5,1,.4,1,w)}
+ lxBoat(w,-18,-.35,-30,0xfdfdfd,8).scale.setScalar(1.6);
+ const d=[0,1,2].map(i=>{const g=new T.Group();sph(.8,0x5b7f99,0,0,0,.35,.4,1.2,g);sph(.25,0x5b7f99,0,.35,0,.15,.9,.7,g);w.add(g);return g});
+ w.userData.tick=t=>d.forEach((g,i)=>{const p=t*.9+i*1.3,s=Math.sin(p);g.position.set(12+i*2.5,s*1.8-1,-24-i*3+Math.cos(p)*2);g.rotation.x=Math.cos(p)*.8})}
+function lxCar(w,x,z,c){const g=new T.Group();g.position.set(x,0,z);box(1.6,.42,3.6,c,0,.55,0,g);sph(1,c,0,.7,-1.1,.78,.22,.8,g);box(1.4,.34,.07,0xbfe4f2,0,.95,-.45,g);[-.38,.38].forEach(a=>{box(.5,.45,.18,0xf0e0c4,a,.92,.6,g);sph(.11,0xfff6c8,a*1.5,.62,-1.82,1,1,.5,g)});[-.82,.82].forEach(a=>[-1.15,1.15].forEach(b=>{cyl(.34,.34,.2,0x171717,a,.34,b,g,16).rotation.z=PI2;cyl(.17,.17,.22,0xd8dbe0,a,.34,b,g,12).rotation.z=PI2}));box(1.66,.1,.12,0xd8dbe0,0,.45,-1.8,g);box(1.66,.1,.12,0xd8dbe0,0,.45,1.8,g);w.add(g);return g}
+function bComo(w){lxSea(w,-.6,0x2a7f9e);
+ box(9,1,110,0xcbbfa8,1,-.5,-35,w);box(3.6,.02,108,0x55555c,0,.01,-35,w);
+ for(let z=8;z>-88;z-=12){const i=Math.abs(z/4|0),x=8.5,c=[0xf2c48d,0xe8a089,0xf6e2b3,0xd9b08c][i%4];box(6,1,9,0x9c968a,x,-.3,z,w);box(4,3.4+i%3,6,c,x+.5,2,z,w);box(4.5,.35,6.5,0xb0503a,x+.5,3.9+(i%3)/2,z,w);[-1.8,0,1.8].forEach(d=>box(.08,.9,.7,0x3f6a5a,x-1.5,2.2,z+d,w));cyl(0,.5,3.6,0x2f5a3a,5,1.8,z+5,w,8)}
+ [[-80,-60],[-95,-160],[-40,-210],[35,-220],[90,-140],[70,-30],[-90,40]].forEach((a,i)=>{cyl(0,45,34+i%3*9,[0x4f7a58,0x5d8a70,0x6f94a0][i%3],a[0],14,a[1],w,7)});
+ [[-3,-6,0x1c1c22],[-3,-14,0xc8ccd4],[3.6,-20,0x1f3a6a],[-3,-28,0xf2ead8]].forEach(a=>lxCar(w,a[0],a[1],a[2]));
+ w.userData.car=lxCar(w,.9,6,0xc01e2e);
+ box(9,.14,2.4,0xa9784e,-7.5,-.07,-46,w);w.userData.boat=lxBoat(w,-12.5,-.3,-46,0x6b2a1a,4.4);
+ lxTable(w,2.6,-66);[-60,-66,-72].forEach(z=>glow(w,0xffd080,3,3,z,.6,.9))}
+async function lxRide(g,x,z,h,ms){const a=g.position.clone(),r=rig.position.clone(),y=g.position.y;await tw(k=>{rig.position.set(mix(r.x,a.x,Math.min(1,k*6)),mix(r.y,h,Math.min(1,k*6)),mix(r.z,a.z+.6,Math.min(1,k*6)));const u=Math.max(0,k*1.2-.2);g.position.set(mix(a.x,x,u),y,mix(a.z,z,u));if(u>0)rig.position.set(g.position.x,h,g.position.z+.6)},ms)}
+const lxFood=(main,side)=>()=>{const g=new T.Group();cyl(.2,.18,.02,0xfdfdfd,0,0,0,g,20);cyl(.21,.21,.004,0xd9a441,0,.012,0,g,20);sph(.09,main,0,.05,0,1,.55,1,g);for(let i=0;i<5;i++)sph(.03,side,Math.cos(i*1.26)*.12,.035,Math.sin(i*1.26)*.12,1,.8,1,g);return g};
+const BUILD={paris:bParis,japan:bJapan,home:bHome,finale:bFinal,rome:bRome,greece:bGreece,jaipur:bJaipur,swiss:bSwiss,aurora:bAurora,nepal:bNepal,maldives:bMaldives,como:bComo};
 /* ---------- engine ---------- */
 function setWorld(n){if(curW===n)return;curW=n;if(wg){sc.remove(wg)}wg=new T.Group();sc.add(wg);lamps=[];steam=[];water=[];BUILD[n](wg);const shadow=n==='paris'||n==='japan'||n==='rome'||n==='greece'||n==='jaipur';wg.traverse(o=>{if(o.isMesh){o.castShadow=shadow;o.receiveShadow=shadow}});
-const e={paris:'paris',japan:'jday',home:'home',finale:'night',rome:'rome',greece:'gday',jaipur:'jpgold',swiss:'sday',aurora:'aurora',nepal:'nday'}[n];envA=e;envB=e;envK=0;applyEnv(e);petN=n==='paris'?70:n==='japan'?(REDUCE?120:360):n==='rome'?30:n==='greece'?(REDUCE?40:100):n==='nepal'?(REDUCE?20:60):n==='finale'?40:0;if(petP)petP.geometry.setDrawRange(0,petN);sun.castShadow=shadow}
+const e={paris:'paris',japan:'jday',home:'home',finale:'night',rome:'rome',greece:'gday',jaipur:'jpgold',swiss:'sday',aurora:'aurora',nepal:'nday',maldives:'gday',como:'gday'}[n];envA=e;envB=e;envK=0;applyEnv(e);petN=n==='paris'?70:n==='japan'?(REDUCE?120:360):n==='rome'?30:n==='greece'?(REDUCE?40:100):n==='nepal'?(REDUCE?20:60):n==='finale'?40:0;if(petP)petP.geometry.setDrawRange(0,petN);sun.castShadow=shadow}
 let petN=0;
-function place(x,y,z,yaw){rig.position.set(x,y,z);ly=yaw||0;lp=0}
+function place(x,y,z,yaw){NFLY=false;rig.position.set(x,y,z);ly=yaw||0;lp=0}
 async function walk(z,spd){const g=gen;walking=true;spd=spd||1.25;const sgn=Math.sign(z-rig.position.z);let l=performance.now();while((z-rig.position.z)*sgn>.05){await fr();if(g!==gen)throw ABORT;const n=performance.now();if(!paused)rig.position.z+=sgn*spd*Math.min(.05,(n-l)/1000)*(REDUCE?.8:1);l=n}walking=false}
 function vis(h,v){h.g.visible=v}
 async function reach(){const g=gen;holding=false;H.his.curl(0);H.her.curl(0);vis(H.his,1);await tw(k=>{H.his.g.position.set(mix(.34,.16,k),mix(-.75,-.3,k),-.47)},1500);await btn("Take his hand ♡");vis(H.her,1);await tw(k=>{H.her.g.position.set(mix(-.25,.1,k),mix(-.62,-.26,k),-.5);H.her.curl(.45*k);H.his.curl(.9*k);H.his.g.position.set(mix(.16,.13,k),-.3,-.47)},1400);holding=true}
@@ -2865,11 +2901,26 @@ async nepal(){await fade(1);setWorld('nepal');place(0,1.6,12,0);HG.visible=true;
  await Promise.all([walk(-201.5,1.05),say(CFG.T.nepalClimb2,{ms:4000,fx:{0:()=>SFX.wind(7,.1,900),1:()=>SFX.wind(6,.07,700)}})]);
  await say(CFG.T.eyes);await fade(1,1);await sleep(900);await say(CFG.T.openEyes,{ms:1400});await fade(0,1.4);
  await say(CFG.T.nepalTop,{ms:4200,gap:800,fx:{1:()=>{SFX.bowl();SFX.wind(7,.05,600)}}});
- await tw(k=>{lp=mix(0,-.3,k)},2200);await say(CFG.T.nepalVillage,{ms:4400,gap:800,fx:{0:()=>{SFX.bell(440,.03,4);SFX.wind(6,.04,500)},1:()=>SFX.burner()}});await tw(k=>{lp=mix(-.3,0,k)},2000);
+ await nepFly(0,18,-214,-.75,4500);await say(CFG.T.nepalVillage,{ms:4400,gap:800,fx:{0:()=>{SFX.bell(440,.03,4);SFX.wind(6,.04,500)},1:()=>SFX.burner()}});
+ await btn("Go down to the village 🏡");await nepFly(3,-50.6,-249,-.02,7000);
+ await Promise.all([walk(-258,.8),say(CFG.T.nepalDown)]);
+ await btn("Climb back up ⛰️");const y0=1.6+nepH0(-201.5);await nepFly(0,26,-222,-.4,3500);await nepFly(0,y0,-201.5,0,3000);NFLY=false;
  await btn("Tie a prayer flag \ud83c\udf8f");await tieFlag();await say(CFG.T.nepalFlag,{ms:4200,fx:{0:()=>{SFX.flutter(5);SFX.wind(5,.05,800)},1:()=>SFX.bell(1568,.04,3)}});
  await say(CFG.T.nepalLove,{ms:4400,gap:900,fx:{0:()=>SFX.wind(7,.04,500)}});
  await embrace();await fade(1,2.4)},
- async swiss(){await fade(1);setWorld('swiss');place(0,1.6,12,0);HG.visible=true;holdPose();await fade(0,1.6);
+ async maldives(){await fade(1);setWorld('maldives');place(0,1.6,12,0);HG.visible=true;holdPose();await fade(0,1.6);
+ await say(CFG.T.mal1);await Promise.all([walk(-22,1.2),say(CFG.T.mal2)]);await walk(-50,1.6);
+ const q=await ask("A candlelit table on the sand. What are we having?",["🦞 Butter lobster","🍓 A giant fruit platter","🍫 Molten chocolate cake"]);
+ applyEnv('gday','gdusk',1);await sit(3,-50,lxFood([0xd9482b,0xf2b33c,0x4a2418][q],[0xf6e27a,0xd6336c,0xc0392b][q]),CFG.T.malEat);await fade(1,2.4)},
+async como(){await fade(1);setWorld('como');place(0,1.6,12,0);HG.visible=true;holdPose();await fade(0,1.6);
+ await say(CFG.T.como1);await btn("Take the red convertible 🚗");unhold();
+ await Promise.all([lxRide(wg.userData.car,.9,-42,1.55,11000),say(CFG.T.comoDrive)]);
+ await btn("Go boating 🛥️");const b=wg.userData.boat;await tw(k=>{rig.position.set(mix(.9,-12.5,k),1.2,mix(-41.4,-45.4,k));ly=mix(0,.3,k)},2500);
+ await Promise.all([lxRide(b,-22,-75,1.2,12000),say(CFG.T.comoBoat)]);
+ await fade(1);place(0,1.6,-66,0);holdPose();applyEnv('gday','rdusk',.8);await fade(0,1.4);
+ const q=await ask("Dinner by the lake. What shall we order?",["🍝 Truffle tagliatelle","🍚 Saffron risotto","🍰 Tiramisu, obviously"]);
+ await sit(2.6,-66,lxFood([0xf0cf70,0xf2b01e,0x8a5a34][q],[0x3a2a1c,0x6f9a3a,0xf7ecd6][q]),CFG.T.comoEat);await embrace();await fade(1,2.4)},
+async swiss(){await fade(1);setWorld('swiss');place(0,1.6,12,0);HG.visible=true;holdPose();await fade(0,1.6);
  await say(CFG.T.swiss1,{fx:{0:()=>{SFX.wind(5,.05,500);SFX.cowbell(.03)},1:()=>setTimeout(()=>SFX.cowbell(.03),700),2:()=>SFX.chimes(),3:()=>{SFX.cowbell(.025);setTimeout(()=>SFX.cowbell(.02),900)},4:()=>SFX.steps(3,'nepal')}});
  await Promise.all([walk(-21,.95),say(CFG.T.swiss2,{ms:4000,fx:{0:()=>SFX.steps(4,'nepal'),1:()=>{SFX.crackle(3);SFX.pluck(392,.03,2.5)}}})]);
  const q=await ask("A wooden table on a snowy terrace. What shall we share?",["🫕 Cheese fondue, two forks","☕ Two mugs of hot chocolate","🍫 A bar of Swiss chocolate"]);
@@ -2901,7 +2952,7 @@ async aurora(){await fade(1);setWorld('aurora');place(0,1.6,12,0);HG.visible=tru
 async finale(){await fade(1);setWorld('finale');place(0,1.6,2,0);HG.visible=true;unhold();await fade(0,2);await reach();await say(CFG.T.final,{ms:4600,gap:900,keep:true});await sleep(3500);sayE.classList.remove('on');await showPassport();const a=await ask("Where would you like to go?",["Revisit a chapter","Back to our website"]);if(a===0)openMenu();else leave()}};
 /* ===================== PASSPORT ===================== */
 const PPNAME='Aaradhya';
-const PPD={paris:{n:'PARIS',c:'FRANCE',e:'🥐',col:'#2f5fb3',r:-7},rome:{n:'ROME',c:'ITALY',e:'🪙',col:'#b3392f',r:5},greece:{n:'GREECE',c:'SUNSET',e:'🌅',col:'#1f7a9a',r:-4},jaipur:{n:'JAIPUR',c:'INDIA',e:'🛶',col:'#c2467a',r:6},nepal:{n:'NEPAL',c:'HIMALAYAS',e:'🏔️',col:'#2f7a4a',r:-6},swiss:{n:'ALPS',c:'SWITZERLAND',e:'🚂',col:'#c0392b',r:4},japan:{n:'KYOTO',c:'JAPAN',e:'🌸',col:'#d06a8a',r:-5},aurora:{n:'LAPLAND',c:'NORTHERN LIGHTS',e:'🌌',col:'#2a8a6a',r:7},home:{n:'HOME',c:'OUR FUTURE',e:'🏡',col:'#8a5a2a',r:-3}};
+const PPD={maldives:{n:'MALDIVES',c:'ISLANDS',e:'🏝️',col:'#1387a0',r:5},como:{n:'COMO',c:'ITALY',e:'🛥️',col:'#7a2f3f',r:-5},paris:{n:'PARIS',c:'FRANCE',e:'🥐',col:'#2f5fb3',r:-7},rome:{n:'ROME',c:'ITALY',e:'🪙',col:'#b3392f',r:5},greece:{n:'GREECE',c:'SUNSET',e:'🌅',col:'#1f7a9a',r:-4},jaipur:{n:'JAIPUR',c:'INDIA',e:'🛶',col:'#c2467a',r:6},nepal:{n:'NEPAL',c:'HIMALAYAS',e:'🏔️',col:'#2f7a4a',r:-6},swiss:{n:'ALPS',c:'SWITZERLAND',e:'🚂',col:'#c0392b',r:4},japan:{n:'KYOTO',c:'JAPAN',e:'🌸',col:'#d06a8a',r:-5},aurora:{n:'LAPLAND',c:'NORTHERN LIGHTS',e:'🌌',col:'#2a8a6a',r:7},home:{n:'HOME',c:'OUR FUTURE',e:'🏡',col:'#8a5a2a',r:-3}};
 let PPS={};try{PPS=JSON.parse(localStorage.getItem('dd_passport')||'{}')}catch(e){}
 const ppCss=document.createElement('style');ppCss.textContent='.ppm,.ppo{position:absolute;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;opacity:0;transition:opacity .5s;pointer-events:none;font-family:"Cormorant Garamond",Georgia,serif}.ppm.on,.ppo.on{opacity:1}.ppo{background:rgba(8,6,16,.88);pointer-events:auto;overflow:auto;padding:20px}.ppm{background:#050816}.ppc,.ppb{background:#f3ead6;color:#3a2a1a;border-radius:14px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}.ppc small,.ppb small{letter-spacing:.35em;font-size:.8rem;opacity:.7}.ppc p,.ppb p{margin:10px 0 0;font-style:italic;font-size:1.15rem}.ppb{width:min(440px,92vw)}.ppb h2{margin:4px 0 2px;font-size:1.7rem;letter-spacing:.12em}.ppg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.pps{border:3px double var(--c);color:var(--c);border-radius:10px;padding:8px 4px;transform:rotate(var(--r));font-weight:700;line-height:1.15;background:rgba(255,255,255,.35);min-height:96px;display:grid;place-content:center}.pps b{font-size:1.9rem}.pps i{font-style:normal;font-size:.95rem;letter-spacing:.08em}.pps em{font-size:.62rem;letter-spacing:.1em;opacity:.85}.pps.big{padding:14px 26px;min-width:190px}.pps.big b{font-size:3rem}.pps.big i{font-size:1.2rem}.pps.no{border-style:dashed;border-color:#b9ab90;color:#b9ab90;font-weight:400}.ppm.on .pps.big{animation:ppdrop .5s .3s cubic-bezier(.2,1.4,.4,1) both}@keyframes ppdrop{from{transform:scale(2.6) rotate(calc(var(--r) + 25deg));opacity:0}to{transform:scale(1) rotate(var(--r));opacity:1}}.ppb button{font:inherit;font-size:1.1rem;margin-top:6px;padding:8px 26px;border:0;border-radius:999px;background:#c2467a;color:#fff;cursor:pointer}';document.head.appendChild(ppCss);
 function ppStamp(k,big){const d=PPD[k],has=PPS[k];if(!has)return'<div class="pps no" style="--r:'+d.r+'deg"><b>·</b><em>NOT YET</em></div>';return'<div class="pps'+(big?' big':'')+'" style="--c:'+d.col+';--r:'+d.r+'deg"><b>'+d.e+'</b><i>'+d.n+'</i><em>'+d.c+'</em><em>'+has+'</em></div>'}
@@ -2948,7 +2999,7 @@ function showPassport(){secretTime();return new Promise(res=>{
  o.querySelector('button').onclick=()=>{o.classList.remove('on');setTimeout(()=>{o.remove();res()},500)}})}
 /* ===================== PHOTOS + ALBUM ===================== */
 let curCh='',phBusy=false,US=null,ALB=null,albMem=[];
-const PCAP={paris:'Us in Paris',shop:'Us at the flower shop',rome:'Us in Rome',greece:'Us in Greece',jaipur:'Us in Jaipur',nepal:'Us in the Himalayas',swiss:'Us in Switzerland',japan:'Us in Kyoto',aurora:'Us under the northern lights',home:'Us at our little home',finale:'Us, always'};
+const PCAP={maldives:'Us in the Maldives',como:'Us on Lake Como',paris:'Us in Paris',shop:'Us at the flower shop',rome:'Us in Rome',greece:'Us in Greece',jaipur:'Us in Jaipur',nepal:'Us in the Himalayas',swiss:'Us in Switzerland',japan:'Us in Kyoto',aurora:'Us under the northern lights',home:'Us at our little home',finale:'Us, always'};
 const phCss=document.createElement('style');phCss.textContent='.phot #dsay,.phot #dch,.phot #dact,.phot #dtop,.phot #dvig{visibility:hidden}.phc{position:absolute;inset:0;z-index:8;display:grid;place-content:center;text-align:center;color:#fff;font:600 7rem "Cormorant Garamond",Georgia,serif;text-shadow:0 4px 30px rgba(0,0,0,.6);pointer-events:none}.phc small{display:block;font-size:1.3rem;font-style:italic;font-weight:500;margin-top:4px}.phf{position:absolute;inset:0;z-index:8;background:#fff;pointer-events:none;animation:phf .6s ease-out forwards}@keyframes phf{from{opacity:.95}to{opacity:0}}.phv{position:absolute;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;background:rgba(8,6,16,.82);opacity:0;transition:opacity .5s;font-family:"Cormorant Garamond",Georgia,serif;color:#f6e9ee;text-align:center;padding:16px}.phv.on{opacity:1}.phv img{max-width:min(86vw,520px);max-height:66vh;border-radius:3px;box-shadow:0 18px 60px rgba(0,0,0,.6);transform:rotate(-1.5deg);animation:phin .7s cubic-bezier(.2,1.2,.4,1) both}@keyframes phin{from{transform:scale(.7) rotate(-6deg);opacity:0}to{transform:rotate(-1.5deg);opacity:1}}.phv p{margin:14px 0 8px;font-style:italic;font-size:1.2rem}.phb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.phb button,.alb button{font:inherit;color:#f6e9ee;background:rgba(255,255,255,.1);border:1px solid rgba(242,166,192,.55);border-radius:999px;padding:8px 18px;cursor:pointer}.alb{position:fixed;inset:0;z-index:10050;background:rgba(8,6,16,.95);color:#f6e9ee;font-family:"Cormorant Garamond",Georgia,serif;overflow:auto;padding:18px;opacity:0;transition:opacity .4s;padding-top:calc(18px + env(safe-area-inset-top,0px))}.alb.on{opacity:1}.albh{display:flex;align-items:center;gap:12px;margin-bottom:16px}.albh b{font-size:1.7rem;flex:1}.albg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.albg figure{margin:0;background:#fbf6ec;color:#3a2a2a;padding:6px 6px 4px;border-radius:3px;cursor:pointer;transform:rotate(var(--r,0deg));box-shadow:0 6px 18px rgba(0,0,0,.5)}.albg figure:nth-child(3n){--r:1.6deg}.albg figure:nth-child(3n+1){--r:-1.4deg}.albg img{width:100%;display:block}.albg figcaption{font-size:.8rem;text-align:center;font-style:italic;padding-top:3px}.albe{text-align:center;margin-top:20vh;font-size:1.3rem;font-style:italic}.albl{position:fixed;inset:0;z-index:10060;background:rgba(8,6,16,.97);display:grid;place-content:center;justify-items:center;gap:12px;padding:14px}.albl img{max-width:94vw;max-height:76vh;border-radius:3px}';document.head.appendChild(phCss);
 (()=>{SFX.shutter=()=>{if(!dac)return;const t=dac.currentTime;[0,.07].forEach(o=>{const sr=dac.createBufferSource();sr.buffer=nb;const f=dac.createBiquadFilter();f.type='highpass';f.frequency.value=2500;const g=dac.createGain();g.gain.setValueAtTime(.12,t+o);g.gain.exponentialRampToValueAtTime(.0001,t+o+.05);sr.connect(f);f.connect(g);g.connect(dm);sr.start(t+o);sr.stop(t+o+.06)})}})();
 /* --- both of us, low-poly, for the photo --- */
@@ -2991,7 +3042,7 @@ async function takePhoto(){
  const wp=rig.localToWorld(new T.Vector3(0,0,-dd)),g=groundAt(wp.x,rig.position.y+.3,wp.z),gy=(g!==null&&g<rig.position.y-.5)?g:rig.position.y-1.6;
  us.position.set(0,gy-rig.position.y,-dd);L.position.set(0,.4,-dd+1.4);rig.add(us,L);cam.rotation.x=.06;
  const co=document.createElement('div');co.className='phc';D.appendChild(co);
- for(const n of [3,2,1]){co.innerHTML=n+'<small>hold hands, smile</small>';if(dac)tn(84,.2,.05,'sine');await sleep(800)}
+ for(const n of [3,2,1]){co.innerHTML=n+'<small>hold hands, smile</small>';if(dac)tn(84,.2,.05,'sine');await new Promise(r=>setTimeout(r,800))}
  co.remove();const fl=document.createElement('div');fl.className='phf';D.appendChild(fl);SFX.shutter();
  R.render(sc,cam);const shot=cv.toDataURL('image/jpeg',.92);
  rig.remove(us,L);HG.visible=hv;D.classList.remove('phot');paused=false;setTimeout(()=>fl.remove(),700);
@@ -3012,7 +3063,7 @@ function openPhoto(rec){if(!rec)return;const l=document.createElement('div');l.c
  l.querySelector('[data-a=x]').onclick=()=>l.remove();l.querySelector('[data-a=dl]').onclick=()=>dlPhoto(rec);l.querySelector('[data-a=sh]').onclick=async()=>{if(!await sharePhoto(rec))dlPhoto(rec)};
  l.querySelector('[data-a=de]').onclick=async()=>{await albDel(rec.id);l.remove();closeAlbum();setTimeout(openAlbum,450)}}
 $('dphoto').onclick=takePhoto;{const ab=$('albumbtn');if(ab)ab.onclick=openAlbum}
-async function play(i){const g=++gen;chE.innerHTML='';sayE.classList.remove('on');actB.style.display='none';letE.classList.remove('on');try{for(let k=i;k<CFG.order.length;k++){secretTime();curCh=CFG.order[k];amb(CFG.order[k]==='shop'?'paris':CFG.order[k]);await CH[CFG.order[k]]();await stampIt(CFG.order[k])}}catch(e){if(e!==ABORT)console.error(e)}}
+async function play(i){const g=++gen;chE.innerHTML='';sayE.classList.remove('on');actB.style.display='none';letE.classList.remove('on');try{for(let k=i;k<CFG.order.length;k++){secretTime();curCh=CFG.order[k];amb({shop:'paris',maldives:'greece',como:'rome'}[CFG.order[k]]||CFG.order[k]);await CH[CFG.order[k]]();await stampIt(CFG.order[k])}}catch(e){if(e!==ABORT)console.error(e)}}
 function openMenu(){menuE.innerHTML='';CFG.order.forEach((c,i)=>{const b=document.createElement('button');b.textContent=NAMES[c];b.onclick=()=>{menuE.classList.remove('on');restart(i)};menuE.appendChild(b)});const pb=document.createElement('button');pb.textContent='📘 Passport';pb.onclick=()=>{menuE.classList.remove('on');showPassport()};menuE.appendChild(pb);const ab=document.createElement('button');ab.textContent='📸 Album';ab.onclick=()=>{menuE.classList.remove('on');openAlbum()};menuE.appendChild(ab);menuE.classList.add('on')}
 async function restart(i){gen++;await new Promise(r=>setTimeout(r,60));fadeE.style.opacity=1;holding=false;setTimeout(()=>play(i),400)}
 /* ---------- init / loop ---------- */
@@ -3031,7 +3082,7 @@ function rs(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeigh
 function frame(ts){if(!on)return;rid=requestAnimationFrame(frame);const dt=Math.min((ts-last)/1000||0,.05),t=ts/1000;last=ts;if(paused){R.render(sc,cam);return}
 const bob=walking&&!REDUCE?Math.sin(t*7)*.022:0,sw=REDUCE?0:Math.sin(t*1.3)*.004;cam.position.y=bob;rig.rotation.set(0,ly,0);cam.rotation.set(lp,0,swayB&&!REDUCE?Math.sin(t*2.2)*.014:0);
 HG.position.set(0,bob*.5+sw,0);if(holding){H.his.g.rotation.z=Math.sin(t*1.1)*.03;H.her.g.rotation.z=Math.sin(t*1.1)*.03}
-const rp=rig.position;if(curW==='nepal'&&rp.z<NZ0)rp.y=1.6+nepH0(rp.z);sky.position.copy(rp);sun.position.set(rp.x+sky.material.uniforms.sd.value.x*40,rp.y+sky.material.uniforms.sd.value.y*40,rp.z+sky.material.uniforms.sd.value.z*40);sun.target.position.copy(rp);
+const rp=rig.position;if(curW==='nepal'&&!NFLY&&rp.z<NZ0)rp.y=1.6+nepH0(rp.z);sky.position.copy(rp);sun.position.set(rp.x+sky.material.uniforms.sd.value.x*40,rp.y+sky.material.uniforms.sd.value.y*40,rp.z+sky.material.uniforms.sd.value.z*40);sun.target.position.copy(rp);
 if(curW==='japan'){const k=ss(rp.z,-4,-78);if(Math.abs(k-envK)>.004){envK=k;applyEnv('jday','jdusk',k)}} 
 if(curW==='rome'){const k=ss(rp.z,-6,-72);if(Math.abs(k-envK)>.004){envK=k;applyEnv('rome','rdusk',k)}}
 if(curW==='greece'||curW==='jaipur'){const k=ss(rp.z,-8,-112),J=curW==='jaipur';if(Math.abs(k-envK)>.004){envK=k;applyEnv(J?'jpgold':'gday',J?'jpdusk':'gdusk',k)}}
