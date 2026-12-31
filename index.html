@@ -2958,6 +2958,7 @@ const PPD={maldives:{n:'MALDIVES',c:'ISLANDS',e:'🏝️',col:'#1387a0',r:5},com
 let PPS={};try{PPS=JSON.parse(localStorage.getItem('dd_passport')||'{}')}catch(e){}
 const ppCss=document.createElement('style');ppCss.textContent='.ppm,.ppo{position:absolute;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;opacity:0;transition:opacity .5s;pointer-events:none;font-family:"Cormorant Garamond",Georgia,serif}.ppm.on,.ppo.on{opacity:1}.ppo{background:rgba(8,6,16,.88);pointer-events:auto;overflow:auto;padding:20px}.ppm{background:#050816}.ppc,.ppb{background:#f3ead6;color:#3a2a1a;border-radius:14px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}.ppc small,.ppb small{letter-spacing:.35em;font-size:.8rem;opacity:.7}.ppc p,.ppb p{margin:10px 0 0;font-style:italic;font-size:1.15rem}.ppb{width:min(440px,92vw)}.ppb h2{margin:4px 0 2px;font-size:1.7rem;letter-spacing:.12em}.ppg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.pps{border:3px double var(--c);color:var(--c);border-radius:10px;padding:8px 4px;transform:rotate(var(--r));font-weight:700;line-height:1.15;background:rgba(255,255,255,.35);min-height:96px;display:grid;place-content:center}.pps b{font-size:1.9rem}.pps i{font-style:normal;font-size:.95rem;letter-spacing:.08em}.pps em{font-size:.62rem;letter-spacing:.1em;opacity:.85}.pps.big{padding:14px 26px;min-width:190px}.pps.big b{font-size:3rem}.pps.big i{font-size:1.2rem}.pps.no{border-style:dashed;border-color:#b9ab90;color:#b9ab90;font-weight:400}.ppm.on .pps.big{animation:ppdrop .5s .3s cubic-bezier(.2,1.4,.4,1) both}@keyframes ppdrop{from{transform:scale(2.6) rotate(calc(var(--r) + 25deg));opacity:0}to{transform:scale(1) rotate(var(--r));opacity:1}}.ppb button{font:inherit;font-size:1.1rem;margin-top:6px;padding:8px 26px;border:0;border-radius:999px;background:#c2467a;color:#fff;cursor:pointer}';document.head.appendChild(ppCss);
 function ppStamp(k,big){const d=PPD[k],has=PPS[k];if(!has)return'<div class="pps no" data-p="'+k+'" style="--r:'+d.r+'deg"><b>?</b><em>NOT UNLOCKED</em></div>';return'<div class="pps'+(big?' big':'')+'" data-p="'+k+'" style="--c:'+d.col+';--r:'+d.r+'deg"><b>'+d.e+'</b><i>'+d.n+'</i><em>'+d.c+'</em><em>'+has+'</em></div>'}
+addEventListener('ny-stamp',()=>{if(!PPS.s_midnight){PPS.s_midnight=new Date().toLocaleDateString();ppSave()}});
 function ppSave(){try{localStorage.setItem('dd_passport',JSON.stringify(PPS))}catch(e){}}
 function ppShow(html,cls,host){const o=document.createElement('div');o.className=cls;o.innerHTML=html;(host||D).appendChild(o);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));return o}
 async function stampIt(c){secretTime();const d=PPD[c];if(!d)return;const g=gen,again=!!PPS[c];PPS[c]=PPS[c]||new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();ppSave();
@@ -2966,7 +2967,7 @@ function showPassportOld(){return new Promise(res=>{const ks=Object.keys(PPD),n=
  const o=ppShow('<div class="ppb"><small>PASSPORT</small><h2>'+PPNAME.toUpperCase()+'</h2><small>ISSUED BY PRATIK · VALID FOREVER</small><div class="ppg">'+ks.map(k=>ppStamp(k)).join('')+'</div><p>'+n+' of '+ks.length+' places, and 1 us.'+(n<ks.length?' Keep exploring to fill the last pages.':'')+'</p><button>Close</button></div>','ppo');
  if(dac)SFX.chimes();o.querySelector('button').onclick=()=>{o.classList.remove('on');setTimeout(()=>{o.remove();res()},500)}})}
 /* ===================== SECRET STAMPS ===================== */
-const PSD={wait:{n:'PATIENCE',e:'⏳',col:'#b8862a',r:-4,hint:'Some moments should not be rushed. Wait with me a little longer than you think you should.',msg:'You waited for me. You always do.'},
+const PSD={midnight:{n:'MIDNIGHT 2027',e:'🌠',col:'#b8862a',r:5,hint:'Be with me when the year turns.',msg:'We began 2027 together.'},wait:{n:'PATIENCE',e:'⏳',col:'#b8862a',r:-4,hint:'Some moments should not be rushed. Wait with me a little longer than you think you should.',msg:'You waited for me. You always do.'},
 sky:{n:'SKYWATCHER',e:'🌌',col:'#4a4a9a',r:5,hint:'There is more above us than a roof of clouds. Look up, and stay a while.',msg:'I was hoping you would look up.'},
 hands:{n:'HAND IN HAND',e:'🤝',col:'#c2467a',r:-6,hint:'Make sure I am still holding on. Look down.',msg:'Still holding on. I always will be.'},
 dizzy:{n:'DIZZY',e:'🌀',col:'#2a7aa8',r:6,hint:'Turn around. And again. And again. And again.',msg:'Dizzy? Come here. I will catch you.'},
@@ -8885,5 +8886,114 @@ addEventListener('pointerdown',function(){lastActive=Date.now()},{passive:true,c
 })();
 </script>
 
+<style>
+#ny{position:fixed;inset:0;z-index:2147483640;overflow:hidden;background:radial-gradient(circle at 50% 110%,#4a2a6a,#120a26 55%,#05030d);color:#fff6e8;font-family:"Cormorant Garamond",Georgia,serif;text-align:center;touch-action:manipulation;animation:nyin 2s}
+#ny canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ny.walk #nyb{justify-content:flex-start}
+#nyb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;overflow:auto}
+#nyb>*{position:relative;max-width:min(92vw,480px)}
+#nyn{font-size:min(38vw,190px);line-height:1;font-weight:700;color:#ffd76a;text-shadow:0 0 30px #ffb300;animation:nybeat 1s infinite}
+#nyb h1{font-size:min(12vw,64px);margin:0;color:#ffd76a;text-shadow:0 0 24px #ff7ab0}
+#ny button,#nygo{font:600 1.1rem Georgia,serif;padding:12px 26px;border:0;border-radius:999px;background:#c2467a;color:#fff;cursor:pointer}
+.nym{position:absolute;bottom:-45%;width:190px;padding:10px 10px 14px;background:#fbf6ec;color:#3a2a2a;border-radius:6px;font-size:1.05rem;box-shadow:0 10px 30px #0008;animation:nyup 11s linear forwards;pointer-events:none}
+.nym img{width:100%;display:block;margin-bottom:8px}
+.nyp{position:absolute;top:12%;font-size:3.2rem;transition:left 1s,right 1s}
+#nyb textarea{width:100%;height:90px;border-radius:12px;border:0;padding:12px;font:1.1rem Georgia,serif}
+.nyl{white-space:pre-line;background:#fbf6ec;color:#3a2a2a;border-radius:12px;padding:22px;font-size:1.25rem;text-align:left;animation:nyin 1.5s}
+.nyw{font-size:4rem;animation:nyfly 4s ease-in forwards}
+#nygo{position:fixed;left:12px;bottom:12px;z-index:2147483000}
+@keyframes nyin{from{opacity:0;transform:translateY(-30px)}}
+@keyframes nyup{to{transform:translateY(-190vh) rotate(9deg)}}
+@keyframes nybeat{15%{transform:scale(1.14)}}
+@keyframes nyfly{to{transform:translateY(-70vh) scale(.3);opacity:0}}
+</style>
+<script>
+(()=>{
+/* EDIT YOUR LETTER HERE */
+const LETTER="My Aaradhya,\n\nAnother year is here, and the first thing I want in it is you.\n\nThank you for the laughs, the patience, the ordinary days that stopped feeling ordinary. Whatever 2027 brings, I want to meet it holding your hand.\n\nHappy New Year, my love.\n\n— Pratik";
+const MID=new Date(2027,0,1).getTime(),END=MID+86400000;
+let off=0,el,body,cv,x,stage,parts=[],ac,lastSec,mem=[],mi=0,lastMem=0,timer,raf;
+const now=()=>Date.now()+off,h=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt)e.textContent=txt;return e};
+const btn=(t,f)=>{const b=h('button','',t);b.type='button';b.onclick=f;return b};
+function chime(f,d=1.2,w=0){try{if(!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function wake(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+addEventListener('pointerdown',wake);
+function burst(px,py){const kind=['💗','🌸','✨','🌷'][Math.random()*4|0],hue=Math.random()*360;for(let i=0;i<60;i++){const a=i/60*6.283,v=i%2?2+Math.random()*4:5;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:'hsl('+hue+',100%,70%)',e:i%12?0:kind})}}
+/* 3D: the walk, then midnight */
+let R,sc,cam,gl,walk,party3,him,her,scenery=[],sparks=[],hearts=[],pan=0;
+function lib(){return window.THREE?Promise.resolve():new Promise(r=>{const q=h('script');q.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';q.onload=q.onerror=()=>r();document.head.appendChild(q)})}
+const M=(g,c,px,py,pz,par)=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c}));m.position.set(px,py,pz);par.add(m);return m};
+function person(coat,skin,hair,dress){const g=new THREE.Group();g.legs=[-.13,.13].map(dx=>{const l=new THREE.Group();l.position.set(dx,.75,0);M(new THREE.CylinderGeometry(.08,.07,.75,8),0x2a2238,0,-.37,0,l);g.add(l);return l});
+ M(new THREE.CylinderGeometry(.2,dress?.42:.27,.75,14),coat,0,1.08,0,g);M(new THREE.SphereGeometry(.22,16,14),skin,0,1.66,0,g);M(new THREE.SphereGeometry(.245,16,14),hair,0,1.71,.05,g);if(dress)M(new THREE.CylinderGeometry(.17,.21,.55,12),hair,0,1.42,.14,g);return g}
+function init3(){try{gl=h('canvas');R=new THREE.WebGLRenderer({canvas:gl,alpha:true,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(60,1,.1,200);
+ walk=new THREE.Group();party3=new THREE.Group();sc.add(walk,party3,new THREE.HemisphereLight(0xb9a8ff,0x2a1a30,1));const moon=new THREE.DirectionalLight(0xffe0c0,.6);moon.position.set(3,6,4);sc.add(moon);
+ M(new THREE.PlaneGeometry(80,120),0x1d3a34,0,0,-40,walk).rotation.x=-1.5708;M(new THREE.PlaneGeometry(2.6,120),0x8a6a5a,0,.01,-40,walk).rotation.x=-1.5708;
+ scenery=[];for(let i=0;i<60;i++){const g=new THREE.Group(),side=i%2?1:-1;if(i%5<2){M(new THREE.CylinderGeometry(.04,.04,1.3,6),0x553a33,0,.65,0,g);const l=M(new THREE.SphereGeometry(.18,10,8),0xffb04a,0,1.4,0,g);l.material.emissive.set(0xff8a20);g.position.x=side*1.7}
+  else{M(new THREE.ConeGeometry(.7,2.2,8),0x17493c,0,1.3,0,g);g.position.x=side*(3+i*7%6)}g.position.z=-(i*1.1);walk.add(g);scenery.push(g)}
+ him=person(0x1d2c5e,0xe3b595,0x1a1210);her=person(0xd9527f,0xf2cbb0,0x26140f,true);him.position.x=.36;her.position.x=-.36;walk.add(him,her);
+ const hs=new THREE.Shape();hs.moveTo(0,-.5);hs.bezierCurveTo(-1,.2,-.5,.9,0,.4);hs.bezierCurveTo(.5,.9,1,.2,0,-.5);const hg=new THREE.ExtrudeGeometry(hs,{depth:.2,bevelEnabled:true,bevelSize:.06,bevelThickness:.06});
+ hearts=[];for(let i=0;i<24;i++){const m=M(hg,[0xff5c93,0xffd45a,0xc59bff][i%3],(Math.random()-.5)*16,Math.random()*18-9,-Math.random()*8,party3);m.scale.setScalar(.25+Math.random()*.45);hearts.push(m)}
+ sparks=[];return gl}catch(e){R=null;return null}}
+function cloud(pos,col,size){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));return new THREE.Points(g,new THREE.PointsMaterial({color:col,size:size,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}))}
+function boom(px,py,pz){const n=240,pos=[],v=[];for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*6.283,q=Math.sqrt(1-u*u),sp=.09+(i%3)*.012;pos.push(px,py,pz);v.push(q*Math.cos(a)*sp,u*sp,q*Math.sin(a)*sp)}
+ const m=cloud(pos,new THREE.Color().setHSL(Math.random(),1,.65),.14);m.v=v;party3.add(m);sparks.push(m)}
+function year3(){const c=h('canvas');c.width=200;c.height=64;const q=c.getContext('2d');q.font='bold 62px Georgia';q.textAlign='center';q.fillText('2027',100,54);const d=q.getImageData(0,0,200,64).data,pos=[];
+ for(let j=0;j<64;j+=2)for(let i=0;i<200;i+=2)if(d[(j*200+i)*4+3]>128)pos.push((i-100)*.035,(32-j)*.035+4.8,(Math.random()-.5)*.6);const m=cloud(pos,0xffd45a,.11);m.year=true;party3.add(m)}
+function render3(){if(!R)return;const t=performance.now()/1000,W=innerWidth,H=innerHeight,w=stage==='wait'&&MID-now()>25000,f=stage==='party'||stage==='quiet';gl.style.display=w||f?'':'none';if(!w&&!f)return;
+ R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();walk.visible=w;party3.visible=f;
+ if(w){sc.fog=new THREE.Fog(0x2a1848,8,42);for(const g of scenery){g.position.z+=.025;if(g.position.z>5)g.position.z-=66}
+  [him,her].forEach((p,i)=>{const a=Math.sin(t*5+i)*.45;p.legs[0].rotation.x=a;p.legs[1].rotation.x=-a;p.position.y=Math.abs(Math.cos(t*5+i))*.04});cam.position.set(Math.sin(t*.25)*1.4,2.5,4.6);cam.lookAt(0,1.2,-2)}
+ else{sc.fog=null;cam.position.set(Math.sin(t*.3)*4,0,15);cam.lookAt(0,1,0);for(const m of hearts){m.position.y+=.015;if(m.position.y>10)m.position.y=-10;m.rotation.y+=.02}
+  if(stage==='party'&&Math.random()<.035)boom((Math.random()-.5)*10,Math.random()*9-2,-Math.random()*5);
+  sparks=sparks.filter(m=>{const a=m.geometry.attributes.position.array;for(let i=0;i<a.length;i++){m.v[i]*=.975;if(i%3===1)m.v[i]-=.0012;a[i]+=m.v[i]}m.geometry.attributes.position.needsUpdate=true;m.material.opacity-=.008;if(m.material.opacity>0)return true;party3.remove(m);m.geometry.dispose();m.material.dispose();return false})}
+ R.render(sc,cam)}
+/* flat 2D hills with the two of us, sliding down as we look up to the sky */
+function hills(W,H){const left=MID-now();if(stage==='wait'&&left>25000)return;const goal=stage==='wait'?0:stage==='ten'?Math.min(1,Math.max(0,(10000-left)/10000)):.8;pan+=(goal-pan)*.06;const y=pan*pan*H*.3;
+ x.fillStyle='#ffe9b8';x.beginPath();x.arc(W*.8,H*.18+y*2,34,0,7);x.fill();
+ [['#3b2a66',.62,40,1],['#28204f',.72,55,2.6],['#140f2e',.82,30,4]].forEach(([c,base,amp,ph])=>{x.fillStyle=c;x.beginPath();x.moveTo(0,H*2);for(let i=0;i<=W+20;i+=20)x.lineTo(i,H*base+Math.sin(i/(90+amp)+ph)*amp+y);x.lineTo(W+20,H*2);x.fill()});
+ const gy=H*.82+Math.sin(W/2/120+4)*30+y;x.fillStyle='#05030d';[[-17,0],[17,3]].forEach(([dx,s])=>{x.beginPath();x.arc(W/2+dx,gy-50+s,12,0,7);x.fill();x.beginPath();x.ellipse(W/2+dx,gy-18,17,25,0,0,7);x.fill()})}
+function draw(){raf=requestAnimationFrame(draw);const W=cv.width=innerWidth,H=cv.height=innerHeight,t=Date.now()/700;
+ hills(W,H);render3();el.classList.toggle('walk',stage==='wait');
+ x.fillStyle='#fff';for(let i=0;i<90;i++){x.globalAlpha=.3+.3*Math.sin(t+i);x.fillRect(i*137%W,i*89%H,2,2)}
+ if(!R&&stage==='party'&&Math.random()<.04)burst(Math.random()*W,H*(.1+Math.random()*.4));
+ parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l-=.012;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;if(p.e){x.font='22px serif';x.fillText(p.e,p.x,p.y)}else{x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}}x.globalAlpha=1}
+async function memories(){const out=[];
+ try{const d=await new Promise((r,j)=>{const q=indexedDB.open('dd_album',1);q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=j});const a=await new Promise(r=>{const q=d.transaction('p').objectStore('p').getAll();q.onsuccess=()=>r(q.result)});a.slice(-8).forEach(p=>out.push({img:p.img||p.th,t:'remember this?'}))}catch(e){}
+ try{Object.entries(JSON.parse(localStorage.getItem('dd_passport')||'{}')).filter(([k])=>!k.startsWith('s_')).forEach(([k,v])=>out.push({t:'✈️ We went to '+k[0].toUpperCase()+k.slice(1)+' · '+v}))}catch(e){}
+ try{reasons.slice(0,10).forEach(r=>out.push({t:r.e+' '+r.t}))}catch(e){}
+ return out}
+function drift(){if(!mem.length)return;const m=mem[mi++%mem.length],c=h('div','nym');if(m.img){const i=h('img');i.src=m.img;i.alt='';c.append(i)}c.append(m.t);c.style.left=(mi%2?3:52)+'%';el.insertBefore(c,body);setTimeout(()=>c.remove(),11000)}
+function tick(){const left=MID-now(),s=Math.ceil(left/1000);
+ if(left<=0)return party();
+ if(s<=10){if(stage!=='ten'){stage='ten';el.querySelectorAll('.nym').forEach(c=>c.remove());body.replaceChildren(h('div','','together in…'),Object.assign(h('div'),{id:'nyn'}))}}
+ else if(Date.now()-lastMem>2600&&s<=50){lastMem=Date.now();drift()}
+ const n=el.querySelector('#nyn')||el.querySelector('#nyc');if(n)n.textContent=s;
+ if(s!==lastSec){lastSec=s;if(s<=10){chime(90,.25);chime(80,.2,.2);if(s<=5)chime(80,.2,.55)}
+  const p=Math.min(1,(60-s)/60)*(innerWidth/2-60);el.querySelectorAll('.nyp').forEach((e,i)=>e.style[i?'right':'left']=Math.max(8,p)+'px')}}
+function party(){clearInterval(timer);stage='party';el.querySelectorAll('.nym,.nyp').forEach(e=>e.remove());
+ if(R){year3();for(let i=0;i<6;i++)setTimeout(()=>{if(el&&R)boom((i%3-1)*4,(i%2)*4,-2)},i*220)}
+ body.replaceChildren(h('div','','🧸💗🌷'),h('h1','','Happy New Year 2027'),h('h1','','Aaradhya'),h('div','','Tap the sky for more fireworks'),btn('Make a wish 🏮',wish));
+ if(!R)for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.35)),i*300);
+ [523,659,784,1047,784,1047].forEach((f,i)=>chime(f,1.6,i*.28));
+ if(!off)dispatchEvent(new Event('ny-stamp'))}
+function wish(){const t=h('textarea');t.placeholder='Your wish for us…';t.setAttribute('aria-label','Your wish');
+ body.replaceChildren(h('h1','','Send it to the stars'),t,btn('Let it float 🏮',()=>{try{localStorage.setItem('ny_wish',t.value)}catch(e){}body.replaceChildren(h('div','nyw','🏮'));chime(880,3);setTimeout(envelope,4000)}))}
+function envelope(){stage='quiet';body.replaceChildren(h('div','nyw2','A letter came for you'),btn('💌 Open it',()=>body.replaceChildren(h('div','nyl',LETTER),btn('One last thing ✨',keep))))}
+function keep(){stage='party';body.replaceChildren(h('h1','','✦ Rare stamp ✦'),h('div','','🌠 Midnight 2027 is now in our passport. Tap it there to spin it.'),btn('Watch again',()=>{stop();start(true)}),btn('Close',stop))}
+function stop(){clearInterval(timer);cancelAnimationFrame(raf);if(el)el.remove();el=null;parts=[];if(R){R.dispose();R.forceContextLoss();R=null}}
+async function start(preview){if(el)return;wake();off=preview?MID-45000-Date.now():0;pan=0;lastSec=lastMem=mi=0;stage='wait';
+ el=h('div');el.id='ny';cv=h('canvas');x=cv.getContext('2d');body=h('div');body.id='nyb';
+ const n=h('div');n.id='nyc';n.style.cssText='font-size:5rem;color:#ffd76a';body.append(h('h1','','Our Midnight'),n,h('div','','Stay right here with me.'));
+ await lib();if(!el)return;const g3=init3();
+ el.append(cv,...(g3?[g3]:[]),body,Object.assign(btn('✕',stop),{ariaLabel:'Close',style:'position:absolute;top:12px;right:12px;padding:8px 14px'}));
+ el.onclick=e=>{if(stage==='party'&&!e.target.closest('button,textarea'))R?boom((e.clientX/innerWidth-.5)*14*Math.min(1.6,innerWidth/innerHeight),(.5-e.clientY/innerHeight)*16+1,0):burst(e.clientX,e.clientY)};
+ document.body.appendChild(el);draw();mem=await memories();if(el){tick();timer=setInterval(tick,200)}}
+/* real show: starts by itself at 11:59, and can be opened on 1 January */
+let shown=false;const watch=()=>{const t=Date.now();if(!shown&&t>=MID-60000&&t<END){if(el)stop();shown=true;start(false)}};
+setInterval(watch,500);watch();
+/* preview button, only on his phone, only before the day */
+try{if(localStorage.getItem('usRole')==='him'&&Date.now()<MID-90000){const p=btn('Preview midnight 🌙',()=>start(true));p.id='nygo';document.body.appendChild(p);setTimeout(()=>p.remove(),MID-90000-Date.now())}}catch(e){}
+})();
+</script>
 </body>
 </html>
