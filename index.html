@@ -8939,7 +8939,7 @@ function boom(px,py,pz){const n=240,pos=[],v=[];for(let i=0;i<n;i++){const u=Mat
  const m=cloud(pos,new THREE.Color().setHSL(Math.random(),1,.65),.14);m.v=v;party3.add(m);sparks.push(m)}
 function year3(){const c=h('canvas');c.width=200;c.height=64;const q=c.getContext('2d');q.font='bold 62px Georgia';q.textAlign='center';q.fillText('2027',100,54);const d=q.getImageData(0,0,200,64).data,pos=[];
  for(let j=0;j<64;j+=2)for(let i=0;i<200;i+=2)if(d[(j*200+i)*4+3]>128)pos.push((i-100)*.035,(32-j)*.035+4.8,(Math.random()-.5)*.6);const m=cloud(pos,0xffd45a,.11);m.year=true;party3.add(m)}
-function render3(){if(!R)return;const t=performance.now()/1000,W=innerWidth,H=innerHeight,w=stage==='wait'&&MID-now()>25000,f=stage==='party'||stage==='quiet';gl.style.display=w||f?'':'none';if(!w&&!f)return;
+function render3(){if(!R)return;const t=performance.now()/1000,W=innerWidth,H=innerHeight,w=stage==='wait'&&MID-now()>(off?25000:90000),f=stage==='party'||stage==='quiet';gl.style.display=w||f?'':'none';if(!w&&!f)return;
  R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();walk.visible=w;party3.visible=f;
  if(w){sc.fog=new THREE.Fog(0x2a1848,8,42);for(const g of scenery){g.position.z+=.025;if(g.position.z>5)g.position.z-=66}
   [him,her].forEach((p,i)=>{const a=Math.sin(t*5+i)*.45;p.legs[0].rotation.x=a;p.legs[1].rotation.x=-a;p.position.y=Math.abs(Math.cos(t*5+i))*.04});cam.position.set(Math.sin(t*.25)*1.4,2.5,4.6);cam.lookAt(0,1.2,-2)}
@@ -8948,7 +8948,7 @@ function render3(){if(!R)return;const t=performance.now()/1000,W=innerWidth,H=in
   sparks=sparks.filter(m=>{const a=m.geometry.attributes.position.array;for(let i=0;i<a.length;i++){m.v[i]*=.975;if(i%3===1)m.v[i]-=.0012;a[i]+=m.v[i]}m.geometry.attributes.position.needsUpdate=true;m.material.opacity-=.008;if(m.material.opacity>0)return true;party3.remove(m);m.geometry.dispose();m.material.dispose();return false})}
  R.render(sc,cam)}
 /* flat 2D hills with the two of us, sliding down as we look up to the sky */
-function hills(W,H){const left=MID-now();if(stage==='wait'&&left>25000)return;const goal=stage==='wait'?0:stage==='ten'?Math.min(1,Math.max(0,(10000-left)/10000)):.8;pan+=(goal-pan)*.06;const y=pan*pan*H*.3;
+function hills(W,H){const left=MID-now();if(stage==='wait'&&left>(off?25000:90000))return;const goal=stage==='wait'?0:stage==='ten'?Math.min(1,Math.max(0,(10000-left)/10000)):.8;pan+=(goal-pan)*.06;const y=pan*pan*H*.3;
  x.fillStyle='#ffe9b8';x.beginPath();x.arc(W*.8,H*.18+y*2,34,0,7);x.fill();
  [['#3b2a66',.62,40,1],['#28204f',.72,55,2.6],['#140f2e',.82,30,4]].forEach(([c,base,amp,ph])=>{x.fillStyle=c;x.beginPath();x.moveTo(0,H*2);for(let i=0;i<=W+20;i+=20)x.lineTo(i,H*base+Math.sin(i/(90+amp)+ph)*amp+y);x.lineTo(W+20,H*2);x.fill()});
  const gy=H*.82+Math.sin(W/2/120+4)*30+y;x.fillStyle='#05030d';[[-17,0],[17,3]].forEach(([dx,s])=>{x.beginPath();x.arc(W/2+dx,gy-50+s,12,0,7);x.fill();x.beginPath();x.ellipse(W/2+dx,gy-18,17,25,0,0,7);x.fill()})}
@@ -8963,11 +8963,12 @@ async function memories(){const out=[];
  try{reasons.slice(0,10).forEach(r=>out.push({t:r.e+' '+r.t}))}catch(e){}
  return out}
 function drift(){if(!mem.length)return;const m=mem[mi++%mem.length],c=h('div','nym');if(m.img){const i=h('img');i.src=m.img;i.alt='';c.append(i)}c.append(m.t);c.style.left=(mi%2?3:52)+'%';el.insertBefore(c,body);setTimeout(()=>c.remove(),11000)}
+function clock(s){const p=v=>String(v).padStart(2,'0'),hr=Math.floor(s/3600);return (hr?hr+':':'')+p(Math.floor(s/60)%60)+':'+p(s%60)}
 function tick(){const left=MID-now(),s=Math.ceil(left/1000);
  if(left<=0)return party();
  if(s<=10){if(stage!=='ten'){stage='ten';el.querySelectorAll('.nym').forEach(c=>c.remove());body.replaceChildren(h('div','','together in…'),Object.assign(h('div'),{id:'nyn'}))}}
- else if(Date.now()-lastMem>2600&&s<=50){lastMem=Date.now();drift()}
- const n=el.querySelector('#nyn')||el.querySelector('#nyc');if(n)n.textContent=s;
+ else if(Date.now()-lastMem>2600&&s<=295){lastMem=Date.now();drift()}
+ const n=el.querySelector('#nyn')||el.querySelector('#nyc');if(n)n.textContent=s>59?clock(s):s;
  if(s!==lastSec){lastSec=s;if(s<=10){chime(90,.25);chime(80,.2,.2);if(s<=5)chime(80,.2,.55)}
   const p=Math.min(1,(60-s)/60)*(innerWidth/2-60);el.querySelectorAll('.nyp').forEach((e,i)=>e.style[i?'right':'left']=Math.max(8,p)+'px')}}
 function party(){clearInterval(timer);stage='party';el.querySelectorAll('.nym,.nyp').forEach(e=>e.remove());
@@ -8989,10 +8990,16 @@ async function start(preview){if(el)return;wake();off=preview?MID-45000-Date.now
  el.onclick=e=>{if(stage==='party'&&!e.target.closest('button,textarea'))R?boom((e.clientX/innerWidth-.5)*14*Math.min(1.6,innerWidth/innerHeight),(.5-e.clientY/innerHeight)*16+1,0):burst(e.clientX,e.clientY)};
  document.body.appendChild(el);draw();mem=await memories();if(el){tick();timer=setInterval(tick,200)}}
 /* real show: starts by itself at 11:59, and can be opened on 1 January */
-let shown=false;const watch=()=>{const t=Date.now();if(!shown&&t>=MID-60000&&t<END){if(el)stop();shown=true;start(false)}};
+let shown=false;const watch=()=>{const t=Date.now();if(!shown&&t>=MID-300000&&t<END){if(el)stop();shown=true;start(false);try{navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}};
 setInterval(watch,500);watch();
+/* clock and start button on the home page */
+{const card=h('div'),t=h('div'),lab=h('div'),go=btn('Start our midnight ✨',()=>start(false));
+card.id='nyhome';card.style.cssText='margin:18px auto;max-width:300px;padding:18px;border-radius:24px;text-align:center;background:#2a1848;border:2px solid #ffd76a;color:#fff6e8;font-family:Georgia,serif;position:relative;z-index:5';
+t.style.cssText='font-size:2.4rem;color:#ffd76a;font-variant-numeric:tabular-nums;margin:6px 0';go.style.cssText='font:600 1.05rem Georgia,serif;padding:12px 24px;border:0;border-radius:999px;background:#c2467a;color:#fff';
+card.append(lab,t,go);const us=document.getElementById('us');us?us.before(card):document.body.prepend(card);
+const upd=()=>{const s=Math.ceil((MID-Date.now())/1000);lab.textContent=s>0?'Until our 2027':'Happy New Year, my love';t.textContent=s>0?clock(s):'🎆 2027';if(Date.now()>=END)card.remove()};upd();setInterval(upd,1000)}
 /* preview button, only on his phone, only before the day */
-try{if(localStorage.getItem('usRole')==='him'&&Date.now()<MID-90000){const p=btn('Preview midnight 🌙',()=>start(true));p.id='nygo';document.body.appendChild(p);setTimeout(()=>p.remove(),MID-90000-Date.now())}}catch(e){}
+try{if(localStorage.getItem('usRole')==='him'&&Date.now()<MID-330000){const p=btn('Preview midnight 🌙',()=>start(true));p.id='nygo';document.body.appendChild(p);setTimeout(()=>p.remove(),MID-330000-Date.now())}}catch(e){}
 })();
 </script>
 </body>
